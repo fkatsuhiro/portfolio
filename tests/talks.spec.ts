@@ -9,7 +9,7 @@ test.describe("Talks Page", () => {
     page,
   }) => {
     const talkCards = page.locator("main section");
-    await expect(talkCards).toHaveCount(2);
+    await expect(talkCards).toHaveCount(3);
     const tsKaigiHeading = page.getByRole("heading", {
       name: "TSKaigi Hokuriku 2025",
     });
@@ -23,13 +23,28 @@ test.describe("Talks Page", () => {
     await expect(description).toBeVisible();
   });
 
-  test("should embed Google Slides iframes correctly", async ({ page }) => {
+  test("should embed slide iframes correctly", async ({ page }) => {
     const iframes = page.locator("iframe");
-    await expect(iframes).toHaveCount(2);
+    await expect(iframes).toHaveCount(3);
     const firstIframe = iframes.first();
     await expect(firstIframe).toHaveAttribute(
       "src",
       /docs\.google\.com\/presentation/,
+    );
+  });
+
+  test("should show the TSKaigi Sendai talk with its Docswell slides", async ({
+    page,
+  }) => {
+    const card = page.locator("#tskaigi-sendai-2026");
+    await expect(card.getByText("2026/11/1(Sun) 14:40 ~")).toBeVisible();
+    await expect(card.locator('a[target="_blank"]')).toHaveAttribute(
+      "href",
+      "https://sendai.tskaigi.org/talks/12",
+    );
+    await expect(card.locator("iframe")).toHaveAttribute(
+      "src",
+      "https://www.docswell.com/slide/K6N21X/embed",
     );
   });
 
