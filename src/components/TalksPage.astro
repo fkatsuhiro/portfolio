@@ -1,0 +1,24 @@
+---
+import PageHeader from "./PageHeader.astro";
+import SlideCard from "./SlideCard";
+import { talksByLang } from "../lib/talks";
+import { useTranslations, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<main class="min-h-screen max-w-5xl mx-auto pt-28 pb-24 px-5 md:px-10">
+  <PageHeader
+    eyebrow="Speaking"
+    title={t("nav.talks")}
+    lead={t("meta.talks.description")}
+  />
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    {talksByLang[lang].map((talk) => <SlideCard {...talk} client:visible />)}
+  </div>
+</main>

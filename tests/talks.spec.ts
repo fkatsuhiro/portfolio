@@ -1,4 +1,16 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
+
+// SlideCard is a client:visible island, so a click can land before React has
+// attached the handler. Retry until the modal opens.
+async function openFirstSlideModal(page: Page) {
+  const button = page.locator('[data-testid="slide-expand-btn"]').first();
+  await expect(async () => {
+    await button.click();
+    await expect(page.locator('[data-testid="slide-modal"]')).toBeVisible({
+      timeout: 1000,
+    });
+  }).toPass({ timeout: 15000 });
+}
 
 test.describe("Talks Page", () => {
   test.beforeEach(async ({ page }) => {
@@ -69,25 +81,18 @@ test.describe("Talks Page", () => {
   });
 
   test("should open slide modal on expand button click", async ({ page }) => {
-    const expandBtn = page.locator('[data-testid="slide-expand-btn"]').first();
-    await expandBtn.click();
+    await openFirstSlideModal(page);
     await expect(page.locator('[data-testid="slide-modal"]')).toBeVisible();
   });
 
   test("should close slide modal with close button", async ({ page }) => {
-    await page.locator('[data-testid="slide-expand-btn"]').first().click();
-    await page.locator('[data-testid="slide-modal"]').waitFor({
-      state: "visible",
-    });
+    await openFirstSlideModal(page);
     await page.locator('[data-testid="slide-modal-close"]').click();
     await expect(page.locator('[data-testid="slide-modal"]')).not.toBeVisible();
   });
 
   test("should close slide modal with Escape key", async ({ page }) => {
-    await page.locator('[data-testid="slide-expand-btn"]').first().click();
-    await page.locator('[data-testid="slide-modal"]').waitFor({
-      state: "visible",
-    });
+    await openFirstSlideModal(page);
     await page.keyboard.press("Escape");
     await expect(page.locator('[data-testid="slide-modal"]')).not.toBeVisible();
   });
@@ -95,10 +100,7 @@ test.describe("Talks Page", () => {
   test("should show modal iframe for full-screen slide view", async ({
     page,
   }) => {
-    await page.locator('[data-testid="slide-expand-btn"]').first().click();
-    await page.locator('[data-testid="slide-modal"]').waitFor({
-      state: "visible",
-    });
+    await openFirstSlideModal(page);
     // modal iframe is rendered inside the portal
     const modalIframe = page
       .locator('[data-testid="slide-modal"]')

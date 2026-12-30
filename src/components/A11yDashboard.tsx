@@ -174,9 +174,7 @@ export default function A11yDashboard() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-10">
       <header className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-          Accessibility Dashboard
-        </h1>
+        <h1 className="ink-title">Accessibility Dashboard</h1>
         <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
           Runs axe-core against every page of the site (ja/en/ko), live, in your
           browser. This page is intentionally not linked from the site
@@ -186,7 +184,7 @@ export default function A11yDashboard() {
           type="button"
           onClick={() => setRunId((n) => n + 1)}
           disabled={!allDone}
-          className="mt-4 px-4 py-2 text-sm font-semibold rounded-lg bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="ink-btn ink-btn-active mt-4"
         >
           {allDone ? "Re-run scan" : "Scanning…"}
         </button>
@@ -194,7 +192,7 @@ export default function A11yDashboard() {
 
       <section aria-label="Summary" className="mb-8">
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-          <div className="rounded-xl border border-gray-200 dark:border-gray-800 p-4">
+          <div className="ink-surface p-4">
             <div className="text-2xl font-black text-gray-900 dark:text-white">
               {pagesWithViolations}/{a11yRoutes.length}
             </div>
@@ -203,10 +201,7 @@ export default function A11yDashboard() {
             </div>
           </div>
           {IMPACT_ORDER.map((impact) => (
-            <div
-              key={impact}
-              className="rounded-xl border border-gray-200 dark:border-gray-800 p-4"
-            >
+            <div key={impact} className="ink-surface p-4">
               <div className="text-2xl font-black text-gray-900 dark:text-white">
                 {totalsByImpact[impact]}
               </div>
