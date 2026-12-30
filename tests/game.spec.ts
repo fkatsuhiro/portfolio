@@ -352,7 +352,7 @@ test.describe("Typing game", () => {
     await input.pressSequentially("ca", { delay: 20 });
     const chars = page.locator("p[aria-hidden='true'] span");
     await expect(chars.nth(0)).toHaveClass(/text-emerald-600/);
-    await expect(chars.nth(2)).toHaveClass(/text-gray-400/);
+    await expect(chars.nth(2)).toHaveClass(/text-gray-500/);
 
     // Completing the exact match auto-advances to prompt 2/10 ("sun").
     await input.pressSequentially("t");
