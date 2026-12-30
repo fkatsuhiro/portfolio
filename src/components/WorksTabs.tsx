@@ -70,10 +70,10 @@ const ContributionCard = ({
     href={url}
     target="_blank"
     rel="noopener noreferrer"
-    className="block p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors"
+    className="block p-4 ink-surface transition-colors hover:bg-amber-50 dark:hover:bg-gray-800"
   >
     <div className="flex items-center justify-between gap-2 mb-1">
-      <div className="text-xs text-blue-600 dark:text-blue-400 font-mono">
+      <div className="text-xs font-bold text-gray-600 dark:text-amber-300 font-mono">
         {repoName}
       </div>
       {statusKey && statusLabel && (
@@ -87,7 +87,7 @@ const ContributionCard = ({
     <h4 className="font-bold text-slate-800 dark:text-white leading-snug">
       {title}
     </h4>
-    <div className="text-[10px] text-slate-400 mt-2">
+    <div className="text-[10px] text-slate-600 dark:text-slate-400 mt-2">
       {new Date(date).toLocaleDateString()}
     </div>
   </a>
@@ -96,14 +96,17 @@ const ContributionCard = ({
 const RepoLogo = ({ repo, size = 24 }: { repo: string; size?: number }) => {
   const logo = REPO_LOGOS[repo];
   if (!logo) return null;
+  const tile = repo === "astro" || repo === "docs" ? "bg-gray-900" : "bg-white";
   return (
-    <img
-      src={logo.src}
-      alt=""
-      width={size}
-      height={size}
-      className="object-contain shrink-0"
-    />
+    <span className={`shrink-0 rounded-md p-0.5 ${tile}`}>
+      <img
+        src={logo.src}
+        alt=""
+        width={size}
+        height={size}
+        className="object-contain"
+      />
+    </span>
   );
 };
 
@@ -168,7 +171,7 @@ const RepoActivityGraph = ({
   const svgHeight = 7 * ACTIVITY_STEP;
 
   return (
-    <div className="mb-8" data-testid="repo-activity-graph">
+    <div className="mb-8 p-5 ink-surface" data-testid="repo-activity-graph">
       <h3 className="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-3 uppercase tracking-wider">
         Contribution Activity
       </h3>
@@ -233,18 +236,15 @@ const RepoCard = ({
 }) => {
   const total = prCount + issueCount + reviewCount;
   return (
-    <button
-      onClick={onClick}
-      className="group text-left p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 hover:border-blue-400 dark:hover:border-blue-600 hover:shadow-md transition-all"
-    >
+    <button onClick={onClick} className="group text-left p-6 ink-card ink-lift">
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-2">
           <RepoLogo repo={repo} size={24} />
-          <h2 className="text-lg font-bold text-slate-800 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+          <h2 className="text-lg font-black text-gray-900 dark:text-white">
             {name}
           </h2>
         </div>
-        <span className="text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-1 rounded-full">
+        <span className="shrink-0 text-xs font-bold bg-amber-300 text-gray-900 px-2 py-1 rounded-full">
           {total} {totalLabel}
         </span>
       </div>
@@ -264,7 +264,7 @@ const RepoCard = ({
           </div>
         ))}
       </div>
-      <div className="mt-4 text-xs text-blue-600 dark:text-blue-400 font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+      <div className="mt-4 text-xs text-gray-900 dark:text-amber-300 font-bold opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
         {viewContributionsLabel}
       </div>
     </button>
@@ -324,7 +324,7 @@ export const WorksTabs: React.FC<WorksTabsProps> = ({
   return (
     <div>
       {/* メインタブ */}
-      <div className="flex gap-2 p-1 bg-slate-100 dark:bg-slate-900 rounded-lg w-fit mb-12">
+      <div className="flex flex-wrap gap-3 mb-10">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -332,10 +332,8 @@ export const WorksTabs: React.FC<WorksTabsProps> = ({
               setActiveTab(tab.id);
               setSelectedRepo(null);
             }}
-            className={`px-6 py-2 text-sm font-bold rounded-md transition-all ${
-              activeTab === tab.id
-                ? "bg-white dark:bg-slate-800 shadow-sm text-slate-900 dark:text-white"
-                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
+            className={`ink-btn !px-6 !py-2 ${
+              activeTab === tab.id ? "ink-btn-active" : ""
             }`}
           >
             {tab.label}
@@ -347,21 +345,18 @@ export const WorksTabs: React.FC<WorksTabsProps> = ({
       {activeTab === "product" && (
         <div className="animate-in fade-in duration-500 grid grid-cols-1 md:grid-cols-2 gap-6">
           {products.map((product, index) => (
-            <div
-              key={index}
-              className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950"
-            >
-              <h2 className="text-xl font-bold mb-2 text-slate-900 dark:text-white">
+            <div key={index} className="p-6 ink-card flex flex-col">
+              <h2 className="text-xl font-black mb-2 text-gray-900 dark:text-white">
                 {product.title}
               </h2>
-              <p className="text-slate-500 dark:text-slate-400 text-sm mb-4">
+              <p className="text-gray-600 dark:text-gray-400 text-sm mb-4 flex-grow">
                 {product.description}
               </p>
               <div className="flex flex-wrap gap-2 mb-4">
                 {product.tech.map((t) => (
                   <span
                     key={t}
-                    className="text-xs font-mono text-slate-400 bg-slate-50 dark:bg-slate-900 px-2 py-1 rounded border border-slate-100 dark:border-slate-800"
+                    className="text-xs font-mono font-bold text-gray-700 dark:text-gray-300 px-2 py-1 rounded-md border border-gray-300 dark:border-gray-600"
                   >
                     {t}
                   </span>
@@ -371,7 +366,7 @@ export const WorksTabs: React.FC<WorksTabsProps> = ({
                 href={product.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 dark:text-blue-400 text-sm font-medium hover:underline"
+                className="ink-btn self-start"
               >
                 {t("works.viewProject")}
               </a>
@@ -424,16 +419,13 @@ export const WorksTabs: React.FC<WorksTabsProps> = ({
           {selectedRepo && (
             <div className="animate-in fade-in duration-300">
               <div className="flex items-center gap-4 mb-8">
-                <button
-                  onClick={handleBack}
-                  className="flex items-center gap-1 text-sm text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors"
-                >
+                <button onClick={handleBack} className="ink-btn">
                   ← {t("works.repositories")}
                 </button>
                 <span className="text-slate-300 dark:text-slate-700">/</span>
                 <div className="flex items-center gap-2">
                   <RepoLogo repo={selectedRepo.repo} size={22} />
-                  <h2 className="text-xl font-black text-slate-800 dark:text-white italic">
+                  <h2 className="text-xl font-black text-gray-900 dark:text-white">
                     {selectedRepo.name}
                   </h2>
                 </div>
@@ -448,7 +440,7 @@ export const WorksTabs: React.FC<WorksTabsProps> = ({
               {/* サブタブ (PRs / Issues / Reviews) */}
               <div
                 data-testid="contrib-subtabs"
-                className="flex gap-4 mb-8 border-b border-slate-100 dark:border-slate-800"
+                className="flex gap-4 mb-8 border-b-2 border-gray-900 dark:border-gray-200"
               >
                 {subTabs.map((tab) => (
                   <button
@@ -457,7 +449,7 @@ export const WorksTabs: React.FC<WorksTabsProps> = ({
                     className={`pb-4 text-sm font-bold transition-all relative ${
                       subTab === tab.id
                         ? "text-slate-900 dark:text-white"
-                        : "text-slate-400 hover:text-slate-600"
+                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                     }`}
                   >
                     {tab.label}
@@ -465,7 +457,7 @@ export const WorksTabs: React.FC<WorksTabsProps> = ({
                       {tab.count}
                     </span>
                     {subTab === tab.id && (
-                      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500" />
+                      <div className="absolute bottom-0 left-0 right-0 h-1 bg-amber-400" />
                     )}
                   </button>
                 ))}
@@ -478,7 +470,7 @@ export const WorksTabs: React.FC<WorksTabsProps> = ({
                 );
                 if (items.length === 0) {
                   return (
-                    <div className="py-20 text-center text-slate-400">
+                    <div className="py-20 text-center text-slate-600 dark:text-slate-400">
                       {t("works.noFound")
                         .replace("{tab}", subTab)
                         .replace("{name}", selectedRepo.name)}
