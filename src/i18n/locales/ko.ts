@@ -42,6 +42,8 @@ export const ko: UIContent = {
   "about.hobbies": "취미: 커피, 테니스, 잠자기",
   "about.roles.maintainer": "메인테이너",
   "about.roles.contributor": "컨트리뷰터",
+  "about.oss.heading": "Open Source",
+  "about.journey.heading": "Journey",
   "about.skills.heading": "기술 스택",
   "about.skills.frameworks": "프레임워크",
   "about.skills.languages": "언어",
