@@ -11,6 +11,9 @@ test.describe("Accessibility (axe)", () => {
 
       const results = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        // The Docswell player is third-party markup we can't fix (its slide
+        // images have no alt text). Our own iframe element still has a title.
+        .exclude('iframe[src^="https://www.docswell.com/"]')
         .analyze();
 
       // Attach the violation detail as test metadata *before* asserting, so

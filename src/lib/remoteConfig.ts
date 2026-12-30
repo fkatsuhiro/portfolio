@@ -8,13 +8,11 @@ import { _app } from "./firebase";
 
 export interface FeatureFlags {
   showPersonalBlog: boolean;
-  showWorksProduct: boolean;
   showFastRetailing: boolean;
 }
 
 const DEFAULT_FLAGS: FeatureFlags = {
   showPersonalBlog: false,
-  showWorksProduct: false,
   showFastRetailing: false,
 };
 
@@ -41,7 +39,6 @@ function loadFlags(): Promise<FeatureFlags> {
 
       _cached = {
         showPersonalBlog: getValue(rc, "showPersonalBlog").asBoolean(),
-        showWorksProduct: getValue(rc, "showWorksProduct").asBoolean(),
         showFastRetailing: getValue(rc, "showFastRetailing").asBoolean(),
       };
     } catch {

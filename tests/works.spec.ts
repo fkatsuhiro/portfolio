@@ -15,20 +15,37 @@ test.describe("Works Page", () => {
     ).toBeVisible();
   });
 
-  test("should show OSS Contribution tab and hide Product tab by default", async ({
+  test("should show both tabs with OSS Contribution selected by default", async ({
     page,
   }) => {
-    // Product tab is hidden by default via Remote Config (showWorksProduct: false)
     await expect(
       page.getByRole("button", { name: "OSS Contribution" }),
     ).toBeVisible();
+    await expect(page.getByRole("button", { name: "Product" })).toBeVisible();
+  });
+
+  test("should list OSS Contribute Search in the Product tab", async ({
+    page,
+  }) => {
+    const productTab = page.getByRole("button", { name: "Product" });
+    const heading = page.getByRole("heading", {
+      name: "OSS Contribute Search",
+    });
+    // Retry the click until the client:load island has hydrated.
+    await expect(async () => {
+      await productTab.click();
+      await expect(heading).toBeVisible({ timeout: 1000 });
+    }).toPass();
     await expect(
-      page.getByRole("button", { name: "Product" }),
-    ).not.toBeAttached();
+      page.getByRole("link", { name: "View Project →" }),
+    ).toHaveAttribute(
+      "href",
+      "https://oss-contribution-search.oss-lab.workers.dev/",
+    );
   });
 
   test("should show OSS Contribution content by default", async ({ page }) => {
-    // Product section is hidden by default, so contribution repo grid is the default view
+    // Contribution is the default tab, so the repo grid is the default view
     await expect(
       page.locator('[data-testid="contrib-repo-grid"]'),
     ).toBeAttached();

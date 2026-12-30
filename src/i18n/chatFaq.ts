@@ -37,7 +37,7 @@ export const chatFaqByLang: Record<Lang, ChatFaqEntry[]> = {
         "work",
       ],
       answer:
-        "Astro, Qwik, Yamada UI, Dioxus, Valibotなどへコントリビュートしています。詳しくはWorksページをどうぞ。",
+        "Yamada UIとWXTのメンテナーで、Astro, Qwik, Dioxus, Valibotなどへコントリビュートしています。詳しくはWorksページをどうぞ。",
       link: { path: "/works" },
     },
     {
@@ -83,7 +83,7 @@ export const chatFaqByLang: Record<Lang, ChatFaqEntry[]> = {
       id: "works",
       keywords: ["works", "project", "oss", "contribution", "contribute"],
       answer:
-        "I contribute to Astro, Qwik, Yamada UI, Dioxus, and Valibot. Check out the Works page for more.",
+        "I maintain Yamada UI and WXT, and contribute to Astro, Qwik, Dioxus, and Valibot. Check out the Works page for more.",
       link: { path: "/works" },
     },
     {
@@ -129,7 +129,7 @@ export const chatFaqByLang: Record<Lang, ChatFaqEntry[]> = {
       id: "works",
       keywords: ["작품", "프로젝트", "oss", "기여"],
       answer:
-        "Astro, Qwik, Yamada UI, Dioxus, Valibot 등에 기여하고 있습니다. 자세한 내용은 작품 페이지를 확인해주세요.",
+        "Yamada UI와 WXT의 메인테이너이며, Astro, Qwik, Dioxus, Valibot 등에 기여하고 있습니다. 자세한 내용은 작품 페이지를 확인해주세요.",
       link: { path: "/works" },
     },
     {

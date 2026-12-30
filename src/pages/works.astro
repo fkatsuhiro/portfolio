@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { WorksTabs } from "../components/WorksTabs";
+import { productsByLang } from "../lib/products";
 import { useTranslations, type Lang } from "../i18n/ui";
 
 const lang = (Astro.currentLocale ?? "ja") as Lang;
@@ -163,20 +164,7 @@ const techStack = [
   { name: "WXT", repo: "wxt" }
 ];
 
-const products = [
-  {
-    title: "My Portfolio",
-    description: "This website built with Astro and Tailwind CSS.",
-    url: "https://github.com/yourname/portfolio",
-    tech: ["Astro", "TypeScript", "TailwindCSS"]
-  },
-  {
-    title: "Sample App",
-    description: "A simple todo application built with React.",
-    url: "https://github.com/yourname/sample-app",
-    tech: ["React", "Vite"]
-  },
-];
+const products = productsByLang[lang];
 ---
 
 <Layout title={t("meta.works.title")} description={t("meta.works.description")}>

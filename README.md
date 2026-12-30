@@ -49,11 +49,10 @@ PUBLIC_FIREBASE_APP_ID=              # for Remote Config; falls back to defaults
 
 - **Unit** (`src/**/*.test.ts`) — pure logic in `src/lib/` and `src/i18n/`.
 - **E2E** (`tests/*.spec.ts`) — every page, language switcher, dark mode, Works drill-down (skips gracefully without `GITHUB_TOKEN`).
-- **Accessibility** (`tests/a11y.spec.ts`) — axe-core against all 12 pages, fails on any violation.
+- **Accessibility** (`tests/a11y.spec.ts`) — axe-core against every page listed in `src/lib/a11yRoutes.ts`, fails on any violation.
 
 ## Known limitations
 
 - `open-graph-scraper` dependency is unused — candidate for removal.
-- Works page's "Product" tab (flagged off) still has placeholder data.
 - `showPersonalBlog` flag exists with no blog UI behind it.
 - `SkillBadges.tsx` has an `as any` cast working around a type mismatch.
