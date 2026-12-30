@@ -1,70 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import SlideCard from "../components/SlideCard";
+import TalksPage from "../components/TalksPage.astro";
 import { useTranslations, type Lang } from "../i18n/ui";
 
 const lang = (Astro.currentLocale ?? "ja") as Lang;
 const t = useTranslations(lang);
-
-const slideSources = [
-    {
-        id: "tskaigi-hokuriku-2025",
-        link: "https://hokuriku.tskaigi.org/talks/27",
-        slideLink:
-            "https://docs.google.com/presentation/d/e/2PACX-1vRly5O8x6P9GXrExPxZlbsg203HxjFbEIcviYryzMkMoivRSaR8xs9xADKngYdOScSr0lLVlswkfSmn/pubembed?start=false&loop=false&delayms=3000",
-        title: "TSKaigi Hokuriku 2025",
-        time: "2025/11/23(Sat) 14:30 ~",
-        description:
-            "「Zod × Web Worker を用いた型安全かつUIファーストなIPアドレス一括登録」",
-    },
-    {
-        id: "reacttokyo-fes-2026",
-        link: "https://react-tokyo.vercel.app/fes2026",
-        slideLink:
-            "https://docs.google.com/presentation/d/e/2PACX-1vQsbEJTJpsvlexQ8qKkAjQpNd2xNBaBH5Y8sDSTuhixbrbdyjQzYLu5TzI6SWyXgKBG6X2jvJo3t3N1/pubembed?start=false&loop=false&delayms=3000",
-        title: "React Tokyo Fes 2026",
-        time: "2026/2/28(Sat)",
-        description: "Zod v4リリースによる新機能活用法を考える",
-    },
-    {
-        id: "tskaigi-sendai-2026",
-        link: "https://sendai.tskaigi.org/talks/12",
-        slideLink: "https://www.docswell.com/slide/K6N21X/embed",
-        title: "TSKaigi Sendai 2026",
-        time: "2026/11/1(Sun) 14:40 ~",
-        description: "「JSON in JSONの型推論を探る」",
-    },
-];
 ---
 
 <Layout title={t("meta.talks.title")} description={t("meta.talks.description")}>
-    <main class="max-w-5xl mx-auto py-8 px-6 md:px-16">
-        <div class="min-h-screen pt-20 bg-gray-50 dark:bg-gray-950">
-            <div class="mb-12">
-                <h1
-                    class="text-4xl font-black text-slate-900 dark:text-white mb-2"
-                >
-                    {t("nav.talks")}
-                </h1>
-                <p class="text-slate-500 dark:text-slate-400 font-medium">
-                    {t("meta.talks.description")}
-                </p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-                {
-                    slideSources.map((slide) => (
-                        <SlideCard
-                            id={slide.id}
-                            title={slide.title}
-                            link={slide.link}
-                            time={slide.time}
-                            description={slide.description}
-                            slideLink={slide.slideLink}
-                            client:visible
-                        />
-                    ))
-                }
-            </div>
-        </div>
-    </main>
+  <TalksPage lang={lang} />
 </Layout>
