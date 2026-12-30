@@ -19,8 +19,8 @@ test.describe("About Page", () => {
   test("should display maintainer and contributor role badges", async ({
     page,
   }) => {
-    await expect(page.getByText("Yamada UI")).toBeVisible();
-    await expect(page.getByText("WXT, Astro")).toBeVisible();
+    await expect(page.getByText("Yamada UI, WXT")).toBeVisible();
+    await expect(page.getByText("Astro", { exact: true })).toBeVisible();
   });
 
   test("should render all education history items in the timeline", async ({
