@@ -1,13 +1,13 @@
 export const ja = {
   "meta.home.title": "Portfolio",
   "meta.home.description":
-    "Furuichi Katsuhiro — Frontend Developer. OSS contributor to Astro, Qwik, Yamada UI and more.",
+    "Furuichi Katsuhiro — Frontend Developer. Maintainer of Yamada UI and WXT, OSS contributor to Astro, Qwik and more.",
   "meta.about.title": "About",
   "meta.about.description":
     "Furuichi Katsuhiro — Frontend Developer at Fast Retailing. Graduate of Tokyo University. Loves React, Astro, Qwik, and TypeScript.",
   "meta.works.title": "Works",
   "meta.works.description":
-    "Products and OSS contributions by Furuichi Katsuhiro. Contributor to Astro, Qwik, Yamada UI, Dioxus, and Valibot.",
+    "Products and OSS contributions by Furuichi Katsuhiro. Maintainer of Yamada UI and WXT, contributor to Astro, Qwik, Dioxus, and Valibot.",
   "meta.talks.title": "Talks",
   "meta.talks.description":
     "Talks and presentations by Furuichi Katsuhiro at tech conferences including TSKaigi and React Tokyo Fes.",
@@ -39,6 +39,8 @@ export const ja = {
   "about.hobbies": "趣味：コーヒー、テニス、寝ること",
   "about.roles.maintainer": "メンテナー",
   "about.roles.contributor": "コントリビューター",
+  "about.oss.heading": "Open Source",
+  "about.journey.heading": "Journey",
   "about.skills.heading": "Tech Stack",
   "about.skills.frameworks": "フレームワーク",
   "about.skills.languages": "言語",
