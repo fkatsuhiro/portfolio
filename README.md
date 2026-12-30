@@ -54,6 +54,5 @@ PUBLIC_FIREBASE_APP_ID=              # for Remote Config; falls back to defaults
 ## Known limitations
 
 - `open-graph-scraper` dependency is unused — candidate for removal.
-- Works page's "Product" tab (flagged off) still has placeholder data.
 - `showPersonalBlog` flag exists with no blog UI behind it.
 - `SkillBadges.tsx` has an `as any` cast working around a type mismatch.

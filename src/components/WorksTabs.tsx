@@ -5,7 +5,7 @@ import yamadaLogo from "../assets/yamada ui.png";
 import dioxusLogo from "../assets/dioxus.png";
 import wxtLogo from "../assets/wxt.png";
 import { useTranslations, type Lang } from "../i18n/ui";
-import { useFeatureFlags } from "../lib/remoteConfig";
+import type { Product } from "../lib/products";
 import {
   filterByRepo,
   getActivityLevel,
@@ -37,13 +37,6 @@ const PR_STATUS_STYLES: Record<PrStatusKey, string> = {
     "bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-400",
   closed: "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-400",
 };
-
-interface Product {
-  title: string;
-  description: string;
-  url: string;
-  tech: string[];
-}
 
 interface WorksTabsProps {
   lang?: Lang;
@@ -284,7 +277,6 @@ export const WorksTabs: React.FC<WorksTabsProps> = ({
   contributions,
   techStack,
 }) => {
-  const { flags } = useFeatureFlags();
   const [activeTab, setActiveTab] = useState<"product" | "contribution">(
     "contribution",
   );
@@ -296,9 +288,7 @@ export const WorksTabs: React.FC<WorksTabsProps> = ({
   const t = useTranslations(lang);
 
   const tabs = [
-    ...(flags.showWorksProduct
-      ? [{ id: "product" as const, label: t("works.tabs.product") }]
-      : []),
+    { id: "product" as const, label: t("works.tabs.product") },
     { id: "contribution" as const, label: t("works.tabs.contribution") },
   ];
 
@@ -345,7 +335,7 @@ export const WorksTabs: React.FC<WorksTabsProps> = ({
             className={`px-6 py-2 text-sm font-bold rounded-md transition-all ${
               activeTab === tab.id
                 ? "bg-white dark:bg-slate-800 shadow-sm text-slate-900 dark:text-white"
-                : "text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
+                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
             }`}
           >
             {tab.label}
@@ -354,7 +344,7 @@ export const WorksTabs: React.FC<WorksTabsProps> = ({
       </div>
 
       {/* --- Product セクション --- */}
-      {activeTab === "product" && flags.showWorksProduct && (
+      {activeTab === "product" && (
         <div className="animate-in fade-in duration-500 grid grid-cols-1 md:grid-cols-2 gap-6">
           {products.map((product, index) => (
             <div
