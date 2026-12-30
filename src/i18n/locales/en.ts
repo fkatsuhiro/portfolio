@@ -42,6 +42,8 @@ export const en: UIContent = {
   "about.hobbies": "Hobbies: Coffee, Tennis, Sleeping",
   "about.roles.maintainer": "Maintainer",
   "about.roles.contributor": "Contributor",
+  "about.oss.heading": "Open Source",
+  "about.journey.heading": "Journey",
   "about.skills.heading": "Tech Stack",
   "about.skills.frameworks": "Frameworks",
   "about.skills.languages": "Languages",

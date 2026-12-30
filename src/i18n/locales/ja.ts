@@ -39,6 +39,8 @@ export const ja = {
   "about.hobbies": "趣味：コーヒー、テニス、寝ること",
   "about.roles.maintainer": "メンテナー",
   "about.roles.contributor": "コントリビューター",
+  "about.oss.heading": "Open Source",
+  "about.journey.heading": "Journey",
   "about.skills.heading": "Tech Stack",
   "about.skills.frameworks": "フレームワーク",
   "about.skills.languages": "言語",
