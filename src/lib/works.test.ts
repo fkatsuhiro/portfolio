@@ -1,33 +1,28 @@
 import { describe, expect, it } from "vitest";
-import {
-  filterByRepo,
-  getActivityLevel,
-  getPrStatusKey,
-  type GitHubItem,
-} from "./works";
+import { filterByRepo, getActivityLevel, getPrStatusKey, type GitHubItem } from "./works";
 
 function item(overrides: Partial<GitHubItem> = {}): GitHubItem {
   return {
     title: "t",
     url: "https://example.com",
     createdAt: "2026-01-01",
-    repository: { name: "astro" },
+    repository: { name: "astro", nameWithOwner: "withastro/astro" },
     ...overrides,
   };
 }
 
 describe("filterByRepo", () => {
-  it("matches case-insensitively by repository name", () => {
-    const items = [
-      item({ repository: { name: "Astro" } }),
-      item({ repository: { name: "qwik" } }),
-    ];
-    expect(filterByRepo(items, "astro")).toHaveLength(1);
-    expect(filterByRepo(items, "ASTRO")).toHaveLength(1);
+  const repo = (nameWithOwner: string) =>
+    item({ repository: { name: nameWithOwner.split("/")[1], nameWithOwner } });
+
+  it("matches the full repository name case-insensitively", () => {
+    const items = [repo("withastro/Astro"), repo("QwikDev/qwik")];
+    expect(filterByRepo(items, "withastro/astro")).toHaveLength(1);
   });
 
-  it("returns an empty array when nothing matches", () => {
-    expect(filterByRepo([item()], "dioxus")).toEqual([]);
+  it("does not match other repositories with a similar name", () => {
+    const items = [repo("someone/astro"), repo("withastro/astro-docs")];
+    expect(filterByRepo(items, "withastro/astro")).toEqual([]);
   });
 });
 
@@ -37,9 +32,7 @@ describe("getPrStatusKey", () => {
   });
 
   it("returns 'draft' for draft PRs regardless of state", () => {
-    expect(getPrStatusKey(item({ state: "OPEN", isDraft: true }))).toBe(
-      "draft",
-    );
+    expect(getPrStatusKey(item({ state: "OPEN", isDraft: true }))).toBe("draft");
   });
 
   it("returns 'merged', 'closed', or 'open' based on state", () => {

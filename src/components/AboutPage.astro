@@ -1,4 +1,5 @@
 ---
+import { fetchContributionCalendar, once } from "../lib/github";
 import { Image } from "astro:assets";
 import avatar from "../assets/icon.png";
 import astroLogo from "../assets/astro-icon-light-gradient.png";
@@ -62,38 +63,11 @@ const techSentence = t("about.techSentence").replace(
 
 const GITHUB_TOKEN = import.meta.env.GITHUB_TOKEN;
 
-const contributionQuery = `
-{
-  viewer {
-    contributionsCollection {
-      contributionCalendar {
-        totalContributions
-        weeks {
-          contributionDays {
-            contributionCount
-            date
-          }
-        }
-      }
-    }
-  }
-}
-`;
-
 let calendar: ContributionCalendar | null = null;
 
 try {
   if (GITHUB_TOKEN) {
-    const res = await fetch("https://api.github.com/graphql", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${GITHUB_TOKEN}`,
-      },
-      body: JSON.stringify({ query: contributionQuery }),
-    });
-    const json = await res.json() as any;
-    calendar = json.data?.viewer?.contributionsCollection?.contributionCalendar ?? null;
+    calendar = await once("calendar", () => fetchContributionCalendar(GITHUB_TOKEN));
   }
 } catch (e) {
   console.error("Failed to fetch contribution data:", e);
