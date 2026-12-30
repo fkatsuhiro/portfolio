@@ -1,5 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchContributionCalendar, fetchContributions, OSS_REPOS } from "./github";
+import {
+  fetchContributionCalendar,
+  fetchContributions,
+  OSS_REPOS,
+} from "./github";
 
 const respond = (data: unknown) => new Response(JSON.stringify({ data }));
 
@@ -59,7 +63,9 @@ describe("fetchContributions", () => {
   });
 
   it("throws on GraphQL errors", async () => {
-    stubFetch(() => new Response(JSON.stringify({ errors: [{ message: "bad" }] })));
+    stubFetch(
+      () => new Response(JSON.stringify({ errors: [{ message: "bad" }] })),
+    );
     await expect(fetchContributions("token")).rejects.toThrow("bad");
   });
 });
@@ -68,7 +74,9 @@ describe("fetchContributionCalendar", () => {
   it("returns the named user's calendar", async () => {
     const calendar = { totalContributions: 3, weeks: [] };
     stubFetch(() =>
-      respond({ user: { contributionsCollection: { contributionCalendar: calendar } } }),
+      respond({
+        user: { contributionsCollection: { contributionCalendar: calendar } },
+      }),
     );
     await expect(fetchContributionCalendar("token")).resolves.toEqual(calendar);
   });

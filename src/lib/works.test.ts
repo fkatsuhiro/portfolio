@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { filterByRepo, getActivityLevel, getPrStatusKey, type GitHubItem } from "./works";
+import {
+  filterByRepo,
+  getActivityLevel,
+  getPrStatusKey,
+  type GitHubItem,
+} from "./works";
 
 function item(overrides: Partial<GitHubItem> = {}): GitHubItem {
   return {
@@ -32,7 +37,9 @@ describe("getPrStatusKey", () => {
   });
 
   it("returns 'draft' for draft PRs regardless of state", () => {
-    expect(getPrStatusKey(item({ state: "OPEN", isDraft: true }))).toBe("draft");
+    expect(getPrStatusKey(item({ state: "OPEN", isDraft: true }))).toBe(
+      "draft",
+    );
   });
 
   it("returns 'merged', 'closed', or 'open' based on state", () => {

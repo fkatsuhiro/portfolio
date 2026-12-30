@@ -85,11 +85,16 @@ async function searchAll(token: string, filter: string): Promise<any[]> {
   return nodes;
 }
 
-export async function fetchContributions(token: string): Promise<Contributions> {
+export async function fetchContributions(
+  token: string,
+): Promise<Contributions> {
   const [prs, issues, reviewed] = await Promise.all([
     searchAll(token, `is:pr author:${GITHUB_LOGIN}`),
     searchAll(token, `is:issue author:${GITHUB_LOGIN}`),
-    searchAll(token, `is:pr reviewed-by:${GITHUB_LOGIN} -author:${GITHUB_LOGIN}`),
+    searchAll(
+      token,
+      `is:pr reviewed-by:${GITHUB_LOGIN} -author:${GITHUB_LOGIN}`,
+    ),
   ]);
 
   // A review is dated by when it was submitted, not when the PR was opened.

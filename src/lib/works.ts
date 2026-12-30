@@ -14,7 +14,8 @@ export type PrStatusKey = "draft" | "open" | "merged" | "closed";
 
 export function filterByRepo(items: GitHubItem[], repo: string): GitHubItem[] {
   return items.filter(
-    (item) => item.repository.nameWithOwner.toLowerCase() === repo.toLowerCase(),
+    (item) =>
+      item.repository.nameWithOwner.toLowerCase() === repo.toLowerCase(),
   );
 }
 
