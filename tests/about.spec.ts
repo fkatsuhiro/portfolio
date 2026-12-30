@@ -16,11 +16,18 @@ test.describe("About Page", () => {
     ).toBeVisible();
   });
 
-  test("should display maintainer and contributor role badges", async ({
+  test("should show the role for each open source project", async ({
     page,
   }) => {
-    await expect(page.getByText("Yamada UI")).toBeVisible();
-    await expect(page.getByText("WXT, Astro")).toBeVisible();
+    const oss = page.getByRole("region", { name: "Open Source" });
+    for (const [name, role] of [
+      ["Yamada UI", "メンテナー"],
+      ["WXT", "メンテナー"],
+      ["Astro", "コントリビューター"],
+    ]) {
+      const card = oss.getByRole("link", { name: `${name} ${role}` });
+      await expect(card).toBeVisible();
+    }
   });
 
   test("should render all education history items in the timeline", async ({
