@@ -24,7 +24,7 @@ pnpm dev   # http://localhost:4323/portfolio
 Optional `.env`:
 
 ```sh
-GITHUB_TOKEN=                        # for Works/About GitHub data; pages work without it
+GITHUB_TOKEN=                        # for Works/About GitHub data, e.g. `gh auth token`; pages work without it
 PUBLIC_FIREBASE_API_KEY=
 PUBLIC_FIREBASE_AUTH_DOMAIN=
 PUBLIC_FIREBASE_PROJECT_ID=
@@ -32,6 +32,14 @@ PUBLIC_FIREBASE_STORAGE_BUCKET=
 PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
 PUBLIC_FIREBASE_APP_ID=              # for Remote Config; falls back to defaults without it
 ```
+
+### GitHub App (deploy)
+
+The deploy workflow mints a short-lived installation token instead of using a personal access token. Setup:
+
+1. Create a GitHub App (no webhook; the default read-only Metadata permission is enough) and install it on the repository owner's account.
+2. Add the repository **variable** `GH_APP_CLIENT_ID` (the app's Client ID).
+3. Add the repository **secret** `GH_APP_PRIVATE_KEY` (the full contents of the generated `.pem` file).
 
 ## Commands
 

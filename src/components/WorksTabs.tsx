@@ -15,13 +15,13 @@ import {
 } from "../lib/works";
 
 const REPO_LOGOS: Record<string, { src: string }> = {
-  astro: astroLogo,
-  docs: astroLogo,
-  qwik: qwikLogo,
-  "yamada-ui": yamadaLogo,
-  dioxus: dioxusLogo,
-  docsite: dioxusLogo,
-  wxt: wxtLogo,
+  "withastro/astro": astroLogo,
+  "withastro/docs": astroLogo,
+  "QwikDev/qwik": qwikLogo,
+  "yamada-ui/yamada-ui": yamadaLogo,
+  "DioxusLabs/dioxus": dioxusLogo,
+  "DioxusLabs/docsite": dioxusLogo,
+  "wxt-dev/wxt": wxtLogo,
 };
 
 const LIGHT_COLORS = ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"];
@@ -96,7 +96,7 @@ const ContributionCard = ({
 const RepoLogo = ({ repo, size = 24 }: { repo: string; size?: number }) => {
   const logo = REPO_LOGOS[repo];
   if (!logo) return null;
-  const tile = repo === "astro" || repo === "docs" ? "bg-gray-900" : "bg-white";
+  const tile = repo.startsWith("withastro/") ? "bg-gray-900" : "bg-white";
   return (
     <span className={`shrink-0 rounded-md p-0.5 ${tile}`}>
       <img
