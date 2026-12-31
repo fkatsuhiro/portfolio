@@ -18,7 +18,7 @@ export const chatFaqByLang: Record<Lang, ChatFaqEntry[]> = {
       id: "about",
       keywords: ["自己紹介", "プロフィール", "誰", "経歴", "about"],
       answer:
-        "Webフロントエンドに興味があるエンジニアです。株式会社ファーストリテイリングでフロントエンドエンジニアとして働いています。",
+        "Webフロントエンドに興味があるエンジニアです。フロントエンドエンジニアとして働いています。",
     },
     {
       id: "skills",
@@ -71,7 +71,7 @@ export const chatFaqByLang: Record<Lang, ChatFaqEntry[]> = {
       id: "about",
       keywords: ["about", "who are you", "profile", "background", "bio"],
       answer:
-        "I'm an engineer interested in web frontend development, working as a frontend engineer at Fast Retailing.",
+        "I'm an engineer interested in web frontend development, working as a frontend engineer.",
     },
     {
       id: "skills",
@@ -117,7 +117,7 @@ export const chatFaqByLang: Record<Lang, ChatFaqEntry[]> = {
       id: "about",
       keywords: ["소개", "프로필", "당신은 누구", "경력", "about"],
       answer:
-        "웹 프론트엔드에 관심이 있는 엔지니어입니다. 패스트 리테일링에서 프론트엔드 엔지니어로 일하고 있습니다.",
+        "웹 프론트엔드에 관심이 있는 엔지니어입니다. 프론트엔드 엔지니어로 일하고 있습니다.",
     },
     {
       id: "skills",
