@@ -6,7 +6,7 @@ export const ko: UIContent = {
     "후루이치 카츠히로 — 프론트엔드 개발자. Yamada UI, WXT 메인테이너. Astro, Qwik 등 OSS 기여자.",
   "meta.about.title": "정보",
   "meta.about.description":
-    "후루이치 카츠히로 — 패스트 리테일링의 프론트엔드 개발자. 도쿄 대학 졸업. React, Astro, Qwik, TypeScript를 좋아합니다.",
+    "후루이치 카츠히로 — 프론트엔드 개발자. 도쿄 대학 졸업. React, Astro, Qwik, TypeScript를 좋아합니다.",
   "meta.works.title": "작품",
   "meta.works.description":
     "후루이치 카츠히로의 제품 및 OSS 기여. Yamada UI, WXT 메인테이너이자 Astro, Qwik, Dioxus, Valibot 기여자.",

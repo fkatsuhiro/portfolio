@@ -4,7 +4,7 @@ export const ja = {
     "Furuichi Katsuhiro — Frontend Developer. Maintainer of Yamada UI and WXT, OSS contributor to Astro, Qwik and more.",
   "meta.about.title": "About",
   "meta.about.description":
-    "Furuichi Katsuhiro — Frontend Developer at Fast Retailing. Graduate of Tokyo University. Loves React, Astro, Qwik, and TypeScript.",
+    "Furuichi Katsuhiro — Frontend Developer. Graduate of Tokyo University. Loves React, Astro, Qwik, and TypeScript.",
   "meta.works.title": "Works",
   "meta.works.description":
     "Products and OSS contributions by Furuichi Katsuhiro. Maintainer of Yamada UI and WXT, contributor to Astro, Qwik, Dioxus, and Valibot.",
