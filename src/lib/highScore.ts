@@ -2,8 +2,7 @@
  * Small typed localStorage helper for per-game, per-difficulty "self best"
  * scores (e.g. fastest Sudoku/Shikaku solve time, highest typing WPM).
  *
- * Mirrors the defensive style of src/lib/remoteConfig.ts: every access is
- * guarded by a `typeof window !== "undefined"` check plus a try/catch,
+ * Every access is guarded by a `typeof window !== "undefined"` check plus a try/catch,
  * since localStorage can throw (private browsing, disabled storage, quota
  * exceeded, etc.) or simply not exist (SSR).
  */
