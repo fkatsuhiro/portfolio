@@ -1,0 +1,39 @@
+---
+import PageHeader from "./PageHeader.astro";
+import BlogCard from "./BlogCard";
+import { fetchBlogPosts } from "../lib/blog";
+import { useTranslations, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const posts = await fetchBlogPosts();
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<main class="min-h-screen max-w-5xl mx-auto pt-28 pb-24 px-5 md:px-10">
+  <PageHeader
+    eyebrow="Zenn"
+    title={t("blogs.heading")}
+    lead={t("blogs.subheading")}
+  >
+    <a href={`${basePath}/feed.xml`} class="ink-btn">{t("blogs.rss")}</a>
+  </PageHeader>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+    {
+      posts.map((post) => (
+        <BlogCard
+          title={post.title}
+          description={post.description}
+          image={post.image}
+          url={post.url}
+          ariaLabelTemplate={t("blogs.readAria")}
+          client:visible
+        />
+      ))
+    }
+  </div>
+</main>

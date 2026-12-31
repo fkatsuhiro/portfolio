@@ -1,0 +1,180 @@
+---
+import { fetchContributionCalendar, once } from "../lib/github";
+import { Image } from "astro:assets";
+import avatar from "../assets/icon.png";
+import astroLogo from "../assets/astro-icon-light-gradient.png";
+import wxtLogo from "../assets/wxt.png";
+import yamadaLogo from "../assets/yamada ui.png";
+import { Timeline } from "./TimeLine";
+import SkillBadges from "./SkillBadges";
+import ContributionGraph, { type ContributionCalendar } from "./ContributionGraph";
+import { useTranslations, type Lang, type UIKey } from "../i18n/ui";
+import { historyByLang } from "../i18n/history";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const projects: {
+  name: string;
+  roleKey: UIKey;
+  url: string;
+  logo: ImageMetadata;
+  logoBg: string;
+}[] = [
+  {
+    name: "Yamada UI",
+    roleKey: "about.roles.maintainer",
+    url: "https://github.com/yamada-ui/yamada-ui",
+    logo: yamadaLogo,
+    logoBg: "bg-white",
+  },
+  {
+    name: "WXT",
+    roleKey: "about.roles.maintainer",
+    url: "https://github.com/wxt-dev/wxt",
+    logo: wxtLogo,
+    logoBg: "bg-[#161616]",
+  },
+  {
+    name: "Astro",
+    roleKey: "about.roles.contributor",
+    url: "https://github.com/withastro/astro",
+    logo: astroLogo,
+    // The Astro mark is white, so it needs a dark tile.
+    logoBg: "bg-gray-900",
+  },
+];
+
+const links = [
+  { label: "GitHub", url: "https://github.com/fkatsuhiro" },
+  { label: "Zenn", url: "https://zenn.dev/kattu" },
+];
+
+const techSentence = t("about.techSentence").replace(
+  // English writes the list as "React, Astro, and TypeScript".
+  /React, Astro, (and )?TypeScript/,
+  '<strong class="font-bold text-gray-900 dark:text-amber-300 bg-[linear-gradient(transparent_60%,#fde047_60%)] dark:bg-none">$&</strong>',
+);
+
+
+const GITHUB_TOKEN = import.meta.env.GITHUB_TOKEN;
+
+let calendar: ContributionCalendar | null = null;
+
+try {
+  if (GITHUB_TOKEN) {
+    calendar = await once("calendar", () => fetchContributionCalendar(GITHUB_TOKEN));
+  }
+} catch (e) {
+  console.error("Failed to fetch contribution data:", e);
+}
+---
+
+<main class="mx-auto max-w-5xl px-5 pt-28 pb-24 md:px-10 space-y-20">
+  <section class="grid items-center gap-10 md:grid-cols-[1fr_auto]">
+    <div class="order-2 md:order-1">
+      <p class="ink-eyebrow mb-4">
+        {t("home.role")}
+      </p>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05] text-gray-900 dark:text-white">
+        Furuichi Katsuhiro
+      </h1>
+      <div class="mt-6 max-w-xl space-y-3 text-base md:text-lg leading-relaxed text-gray-700 dark:text-gray-300">
+        <p>{t("about.bio")}</p>
+        <p><Fragment set:html={techSentence} /></p>
+      </div>
+      <ul class="mt-8 flex flex-wrap gap-4">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-full border-2 border-gray-900 dark:border-gray-200 px-5 py-2 text-sm font-bold text-gray-900 dark:text-white transition-colors hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-gray-900"
+              >
+                {link.label}
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="order-1 md:order-2 justify-self-center">
+      <div class:list={["ink-card", "rotate-3 bg-white dark:bg-white p-5 transition-transform hover:-rotate-2 motion-reduce:transition-none"]}>
+        <Image
+          src={avatar}
+          alt=""
+          width={256}
+          loading="eager"
+          class="h-40 w-40 md:h-64 md:w-64 object-contain"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="about-oss">
+    <h2 id="about-oss" class="ink-heading">{t("about.oss.heading")}</h2>
+    <ul class="grid gap-6 sm:grid-cols-3">
+      {
+        projects.map((project) => (
+          <li>
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={["ink-card", "flex h-full items-center gap-4 p-5 transition-transform hover:-translate-y-1 motion-reduce:transition-none sm:flex-col sm:items-start"]}
+            >
+              <span class:list={["flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700", project.logoBg]}>
+                <Image
+                  src={project.logo}
+                  alt=""
+                  width={96}
+                  class="h-12 w-12 object-contain"
+                />
+              </span>
+              <div>
+                <h3 class="text-xl font-black text-gray-900 dark:text-white">
+                  {project.name}
+                </h3>
+                <p class="mt-1 text-sm font-semibold text-gray-600 dark:text-gray-400">
+                  {t(project.roleKey)}
+                </p>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <div class="grid gap-6 md:grid-cols-[3fr_2fr]">
+    <div class:list={["ink-card", "p-6 md:p-8"]}>
+      <SkillBadges lang={lang} heading={t("about.skills.heading")} />
+    </div>
+    <div class:list={["ink-card", "flex flex-col justify-between gap-6 p-6 md:p-8 !bg-amber-300 text-gray-900"]}>
+      <p class="text-5xl" aria-hidden="true">☕ 🎾 😴</p>
+      <p class="text-lg font-bold leading-relaxed">{t("about.hobbies")}</p>
+    </div>
+  </div>
+
+  <div class:list={["ink-card", "p-6 md:p-8"]}>
+    <ContributionGraph
+      calendar={calendar}
+      heading={t("about.contributions.heading")}
+      totalLabel={t("about.contributions.totalLabel")}
+      noDataLabel={t("about.contributions.noData")}
+      client:load
+    />
+  </div>
+
+  <section aria-labelledby="about-journey">
+    <h2 id="about-journey" class="ink-heading">{t("about.journey.heading")}</h2>
+    <Timeline items={historyByLang[lang]} client:only="react" />
+  </section>
+</main>

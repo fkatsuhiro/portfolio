@@ -33,16 +33,16 @@ export default function SlideCard({
 
   return (
     <section id={id} className="scroll-mt-32 w-full">
-      <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all h-full flex flex-col">
+      <div className="ink-card p-5 h-full flex flex-col">
         <div className="flex items-start justify-between mb-2 gap-2">
-          <h2 className="text-sm md:text-base font-bold text-gray-900 dark:text-white leading-snug line-clamp-2">
+          <h2 className="text-base md:text-lg font-black text-gray-900 dark:text-white leading-snug line-clamp-2">
             {title}
           </h2>
           <div className="flex items-center gap-1 flex-shrink-0">
             <button
               onClick={() => setIsModalOpen(true)}
               aria-label={`${title} をフルスクリーンで表示`}
-              className="p-1 text-gray-400 hover:text-blue-500 transition-colors"
+              className="rounded-md p-1 text-gray-900 dark:text-white hover:bg-amber-300 hover:text-gray-900 transition-colors"
               data-testid="slide-expand-btn"
             >
               <Maximize2 className="w-4 h-4" />
@@ -52,7 +52,7 @@ export default function SlideCard({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${title} の詳細を開く`}
-              className="p-1 text-gray-400 hover:text-blue-500 transition-colors"
+              className="rounded-md p-1 text-gray-900 dark:text-white hover:bg-amber-300 hover:text-gray-900 transition-colors"
             >
               <ExternalLink className="w-4 h-4" />
             </a>
@@ -60,7 +60,7 @@ export default function SlideCard({
         </div>
 
         {time && (
-          <div className="text-[10px] uppercase tracking-wider font-semibold text-gray-600 dark:text-gray-400 mb-2">
+          <div className="self-start rounded-md bg-amber-300 px-2 py-0.5 text-[11px] uppercase tracking-wider font-bold text-gray-900 mb-3">
             {time}
           </div>
         )}
@@ -70,7 +70,7 @@ export default function SlideCard({
         </p>
 
         <div className="px-0 md:px-4 mt-auto">
-          <div className="w-full aspect-video rounded-lg overflow-hidden shadow-sm border border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-black/20">
+          <div className="w-full aspect-video rounded-lg overflow-hidden border-2 border-gray-900 dark:border-gray-200 bg-gray-50 dark:bg-black/20">
             <iframe
               src={slideLink}
               title={title}

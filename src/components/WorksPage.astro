@@ -1,0 +1,45 @@
+---
+import { WorksTabs } from "./WorksTabs";
+import PageHeader from "./PageHeader.astro";
+import { productsByLang } from "../lib/products";
+import { useTranslations, type Lang } from "../i18n/ui";
+import { fetchContributions, once, OSS_REPOS, type Contributions } from "../lib/github";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const products = productsByLang[lang];
+
+const GITHUB_TOKEN = import.meta.env.GITHUB_TOKEN;
+
+let contributions: Contributions = { prs: [], issues: [], reviews: [] };
+
+if (!GITHUB_TOKEN) {
+  console.error("GITHUB_TOKEN が設定されていません");
+} else {
+  try {
+    contributions = await once("contributions", () => fetchContributions(GITHUB_TOKEN));
+  } catch (e) {
+    console.error("GitHub APIの取得に失敗しました:", e);
+  }
+}
+---
+
+<main class="max-w-4xl mx-auto pt-28 pb-24 px-5 md:px-10">
+  <PageHeader
+    eyebrow="Open Source & Products"
+    title={t("works.heading")}
+    lead={t("works.subheading")}
+  />
+
+  <WorksTabs
+    client:load
+    lang={lang}
+    products={products}
+    contributions={contributions}
+    techStack={OSS_REPOS}
+  />
+</main>

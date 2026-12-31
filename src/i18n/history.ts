@@ -19,12 +19,6 @@ export const historyByLang: Record<Lang, TimelineItem[]> = {
       description:
         "東京大学大学院 工学系研究科 バイオエンジニアリング専攻に在籍していました。",
     },
-    {
-      id: "fast-retailing",
-      date: "2026/3 ~",
-      title: "株式会社ファーストリテイリング",
-      description: "フロントエンドエンジニアとして開発業務に取り組んでいます。",
-    },
   ],
   en: [
     {
@@ -45,12 +39,6 @@ export const historyByLang: Record<Lang, TimelineItem[]> = {
       description:
         "Attended the Department of Bioengineering, Graduate School of Engineering, The University of Tokyo.",
     },
-    {
-      id: "fast-retailing",
-      date: "2026/3 ~",
-      title: "Fast Retailing Co., Ltd.",
-      description: "Working as a frontend engineer on development projects.",
-    },
   ],
   ko: [
     {
@@ -68,12 +56,6 @@ export const historyByLang: Record<Lang, TimelineItem[]> = {
       title: "도쿄 대학 대학원 공학계 연구과 바이오 엔지니어링 전공",
       description:
         "도쿄 대학 대학원 공학계 연구과 바이오 엔지니어링 전공에 재학했습니다.",
-    },
-    {
-      id: "fast-retailing",
-      date: "2026/3 ~",
-      title: "주식회사 패스트 리테일링",
-      description: "프론트엔드 엔지니어로서 개발 업무에 종사하고 있습니다.",
     },
   ],
 };

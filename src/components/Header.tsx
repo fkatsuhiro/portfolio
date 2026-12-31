@@ -98,16 +98,18 @@ export default function Header({
     { name: t("nav.works"), path: "works" },
     { name: t("nav.talks"), path: "talks" },
     { name: t("nav.blogs"), path: "blogs" },
-    { name: t("nav.analytics"), path: "analytics" },
     { name: t("nav.game"), path: "game" },
   ];
+
+  const isCurrent = (path: string) =>
+    langHrefs[lang].replace(/\/$/, "").endsWith(`/${path}`);
 
   const langSelectAria = t("nav.langSelectAria");
   const langOrder: Lang[] = ["ja", "en", "ko"];
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-sm z-50 transition-transform duration-300 ${
+      className={`fixed top-0 left-0 w-full bg-white/90 dark:bg-gray-950/90 backdrop-blur-md border-b-2 border-gray-900 dark:border-gray-200 z-50 transition-transform duration-300 ${
         isVisible ? "translate-y-0" : "-translate-y-full"
       }`}
       aria-label={t("nav.siteHeaderAria")}
@@ -121,7 +123,7 @@ export default function Header({
                 ? `${base}/ko`
                 : base || "/"
           }
-          className="p-2 hover:bg-gray-200 dark:hover:bg-gray-800 rounded-full transition-colors"
+          className="p-1 rounded-full border-2 border-gray-900 dark:border-gray-200 bg-white transition-transform hover:-rotate-12 motion-reduce:transition-none"
           aria-label={t("nav.homeAria")}
         >
           <img
@@ -133,13 +135,14 @@ export default function Header({
         <div className="flex items-center gap-2 sm:gap-4">
           <nav
             aria-label={t("nav.mainNavAria")}
-            className="hidden md:flex gap-4"
+            className="hidden md:flex gap-2"
           >
             {navLinks.map((link) => (
               <a
                 key={link.path}
                 href={`${prefix}/${link.path}`}
-                className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                aria-current={isCurrent(link.path) ? "page" : undefined}
+                className="rounded-md px-2 py-1 text-sm font-bold text-gray-900 dark:text-gray-100 transition-colors hover:bg-amber-200 hover:text-gray-900 aria-[current=page]:bg-amber-300 aria-[current=page]:text-gray-900 dark:hover:text-gray-900 dark:aria-[current=page]:text-gray-900"
               >
                 {link.name}
               </a>
@@ -149,7 +152,7 @@ export default function Header({
             <button
               type="button"
               onClick={() => setIsLangMenuOpen((prev) => !prev)}
-              className="flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+              className="flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full border-2 border-gray-900 dark:border-gray-200 text-gray-900 dark:text-gray-100 hover:bg-amber-300 hover:text-gray-900 transition-colors"
               aria-label={langSelectAria}
               aria-haspopup="listbox"
               aria-expanded={isLangMenuOpen}
@@ -176,7 +179,7 @@ export default function Header({
               <ul
                 role="listbox"
                 aria-label={langSelectAria}
-                className="absolute right-0 mt-2 min-w-[8rem] py-1 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg overflow-hidden"
+                className="absolute right-0 mt-2 min-w-[8rem] py-1 ink-card overflow-hidden"
               >
                 {langOrder.map((code) => (
                   <li key={code} role="option" aria-selected={code === lang}>
@@ -184,7 +187,7 @@ export default function Header({
                       href={langHrefs[code]}
                       className={`block px-3 py-1.5 text-sm transition-colors ${
                         code === lang
-                          ? "font-semibold text-blue-600 dark:text-blue-400"
+                          ? "font-bold bg-amber-300 text-gray-900"
                           : "text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
                       }`}
                     >
@@ -217,14 +220,15 @@ export default function Header({
         <nav
           id="mobile-nav"
           aria-label={t("nav.mainNavAria")}
-          className="md:hidden border-t border-gray-200 dark:border-gray-800 px-4 py-2 flex flex-col"
+          className="md:hidden border-t-2 border-gray-900 dark:border-gray-200 px-4 py-2 flex flex-col"
         >
           {navLinks.map((link) => (
             <a
               key={link.path}
               href={`${prefix}/${link.path}`}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+              aria-current={isCurrent(link.path) ? "page" : undefined}
+              className="rounded-md px-2 py-2.5 text-sm font-bold text-gray-900 dark:text-gray-100 hover:bg-amber-200 hover:text-gray-900 aria-[current=page]:bg-amber-300 aria-[current=page]:text-gray-900 dark:hover:text-gray-900 dark:aria-[current=page]:text-gray-900 transition-colors"
             >
               {link.name}
             </a>

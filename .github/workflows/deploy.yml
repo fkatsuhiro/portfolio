@@ -6,7 +6,8 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    - cron: "0 0 * * 0"
+    # Rebuild daily to refresh the OSS data: 11:00 UTC = 20:00 JST.
+    - cron: "0 11 * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,22 +26,29 @@ jobs:
       - name: Checkout your repository using git
         uses: actions/checkout@v7
 
+      # Short-lived token from a GitHub App (replaces the former PAT).
+      # Skipped on PRs that have no access to the key; main must always have it.
+      - name: Create GitHub App token
+        id: app-token
+        if: >-
+          github.event_name != 'pull_request' ||
+          (vars.GH_APP_CLIENT_ID != '' &&
+          github.actor != 'dependabot[bot]' &&
+          !github.event.pull_request.head.repo.fork)
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.GH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          permission-metadata: read
+
       - name: Install, build, and upload your site
         uses: withastro/action@v6
         with:
           package-manager: pnpm@10
           node-version: "22"
         env:
-          GITHUB_TOKEN: ${{ secrets.githubtoken }}
-          PUBLIC_FIREBASE_API_KEY: ${{ vars.PUBLIC_FIREBASE_API_KEY }}
-          PUBLIC_FIREBASE_AUTH_DOMAIN: ${{ vars.PUBLIC_FIREBASE_AUTH_DOMAIN }}
-          PUBLIC_FIREBASE_PROJECT_ID: ${{ vars.PUBLIC_FIREBASE_PROJECT_ID }}
-          PUBLIC_FIREBASE_STORAGE_BUCKET: ${{ vars.PUBLIC_FIREBASE_STORAGE_BUCKET }}
-          PUBLIC_FIREBASE_MESSAGING_SENDER_ID: ${{ vars.PUBLIC_FIREBASE_MESSAGING_SENDER_ID }}
-          PUBLIC_FIREBASE_APP_ID: ${{ vars.PUBLIC_FIREBASE_APP_ID }}
-          GA_PROPERTY_ID: ${{ vars.GA_PROPERTY_ID }}
-          GA_CLIENT_EMAIL: ${{ secrets.GA_CLIENT_EMAIL }}
-          GA_PRIVATE_KEY: ${{ secrets.GA_PRIVATE_KEY }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
 
   deploy:
     needs: build
