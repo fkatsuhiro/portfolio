@@ -41,6 +41,18 @@ The deploy workflow mints a short-lived installation token instead of using a pe
 2. Add the repository **variable** `GH_APP_CLIENT_ID` (the app's Client ID).
 3. Add the repository **secret** `GH_APP_PRIVATE_KEY` (the full contents of the generated `.pem` file).
 
+### Cloudflare Workers (deploy)
+
+`.github/workflows/deploy-cloudflare.yml` builds with `BASE_PATH=/` and deploys `dist/` as Workers static assets (`wrangler.jsonc`). It only deploys once these are registered:
+
+| Kind     | Name                    | Value                                                        |
+| :------- | :---------------------- | :----------------------------------------------------------- |
+| Variable | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID                                        |
+| Variable | `CLOUDFLARE_SITE_URL`   | Public URL, e.g. `https://portfolio.<subdomain>.workers.dev` |
+| Secret   | `CLOUDFLARE_API_TOKEN`  | API token from the "Edit Cloudflare Workers" template        |
+
+The GitHub Pages workflow keeps running alongside it until the migration is finished.
+
 ## Commands
 
 | Command          | Action                         |

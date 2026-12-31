@@ -8,7 +8,7 @@ import { buildRssXml } from "../lib/feed";
 // server runtime on GitHub Pages.
 export const prerender = true;
 
-const SITE_URL = "https://fkatsuhiro.github.io/portfolio";
+const SITE_URL = import.meta.env.SITE.replace(/\/$/, "");
 
 export const GET: APIRoute = async () => {
   const posts = await fetchBlogPosts();

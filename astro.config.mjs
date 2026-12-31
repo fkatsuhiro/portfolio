@@ -4,8 +4,10 @@ import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  site: "https://fkatsuhiro.github.io/portfolio",
-  base: "/portfolio",
+  // Defaults are for GitHub Pages; the Cloudflare workflow overrides both
+  // because Workers serves the site from the domain root.
+  site: process.env.SITE_URL || "https://fkatsuhiro.github.io/portfolio",
+  base: process.env.BASE_PATH || "/portfolio",
 
   i18n: {
     defaultLocale: "ja",

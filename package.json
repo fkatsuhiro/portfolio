@@ -6,6 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "preview:cf": "wrangler dev",
+    "deploy:cf": "wrangler deploy",
     "astro": "astro",
     "lint": "oxlint . && astro check",
     "lint:fix": "oxlint . --fix",
@@ -40,6 +42,7 @@
     "oxlint": "^1.56.0",
     "prettier": "^3.8.1",
     "prettier-plugin-astro": "^0.14.1",
-    "vitest": "^5.0.1"
+    "vitest": "^5.0.1",
+    "wrangler": "^4.177.0"
   }
 }

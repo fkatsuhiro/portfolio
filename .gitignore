@@ -29,3 +29,7 @@ pnpm-debug.log*
 # Playwright test output
 test-results/
 playwright-report/
+
+# wrangler
+.wrangler/
+.dev.vars

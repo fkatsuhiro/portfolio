@@ -17,7 +17,7 @@ const {
 } = Astro.props;
 
 const lang = (Astro.currentLocale ?? "ja") as Lang;
-const siteUrl = "https://fkatsuhiro.github.io/portfolio";
+const siteUrl = import.meta.env.SITE.replace(/\/$/, "");
 const canonicalURL = new URL(Astro.url.pathname, siteUrl);
 const fullTitle =
   title === "Portfolio"
