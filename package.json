@@ -35,7 +35,7 @@
     "@types/node": "^26.6.2",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
-    "oxfmt": "^0.41.0",
+    "oxfmt": "^0.85.0",
     "oxlint": "^1.100.0",
     "prettier": "^3.8.1",
     "prettier-plugin-astro": "^1.1.2",
