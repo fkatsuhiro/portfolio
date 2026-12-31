@@ -15,9 +15,6 @@ updates:
           - "playwright"
           - "@playwright/*"
           - "@axe-core/*"
-      firebase:
-        patterns:
-          - "firebase"
 
   - package-ecosystem: "github-actions"
     directory: "/"
