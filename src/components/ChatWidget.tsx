@@ -66,7 +66,9 @@ export default function ChatWidget({ lang = "ja" }: ChatWidgetProps) {
         ? "nav.works"
         : entry.id === "talks"
           ? "nav.talks"
-          : "nav.about";
+          : entry.id === "blogs"
+            ? "nav.blogs"
+            : "nav.about";
     return { href: `${prefix}${entry.link.path}`, label: t(navKey) };
   }
 
@@ -107,17 +109,15 @@ export default function ChatWidget({ lang = "ja" }: ChatWidgetProps) {
         <div
           role="dialog"
           aria-label={t("chat.title")}
-          className="absolute bottom-20 right-0 w-80 max-w-[calc(100vw-3rem)] h-[28rem] max-h-[70vh] flex flex-col rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-xl overflow-hidden"
+          className="absolute bottom-20 right-0 w-80 max-w-[calc(100vw-3rem)] h-[28rem] max-h-[70vh] flex flex-col ink-card overflow-hidden"
         >
-          <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 dark:border-gray-800">
-            <span className="font-bold text-gray-900 dark:text-white">
-              {t("chat.title")}
-            </span>
+          <div className="flex items-center justify-between px-4 py-3 border-b-2 border-gray-900 dark:border-gray-200 bg-amber-300">
+            <span className="font-black text-gray-900">{t("chat.title")}</span>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label={t("chat.closeLabel")}
-              className="p-1 text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+              className="p-1 text-gray-900 rounded-full hover:bg-white/60 transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -136,7 +136,7 @@ export default function ChatWidget({ lang = "ja" }: ChatWidgetProps) {
                 <div
                   className={`max-w-[85%] rounded-xl px-3 py-2 text-sm ${
                     message.role === "user"
-                      ? "bg-blue-600 text-white"
+                      ? "bg-amber-300 text-gray-900 font-medium"
                       : "bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100"
                   }`}
                 >
@@ -154,7 +154,7 @@ export default function ChatWidget({ lang = "ja" }: ChatWidgetProps) {
                           ? "noopener noreferrer"
                           : undefined
                       }
-                      className="mt-1 inline-block text-xs font-semibold underline text-blue-600 dark:text-blue-300"
+                      className="mt-1 inline-block text-xs font-semibold underline text-gray-900 dark:text-amber-300"
                     >
                       {message.link.label} →
                     </a>
@@ -165,13 +165,13 @@ export default function ChatWidget({ lang = "ja" }: ChatWidgetProps) {
             <div ref={messagesEndRef} />
           </div>
 
-          <div className="px-4 py-2 border-t border-gray-100 dark:border-gray-800 flex flex-wrap gap-1.5">
+          <div className="px-4 py-2 border-t-2 border-gray-900 dark:border-gray-200 flex flex-wrap gap-1.5">
             {faqEntries.map((entry) => (
               <button
                 key={entry.id}
                 type="button"
                 onClick={() => handleTagClick(entry)}
-                className="px-2 py-1 text-xs font-semibold rounded-full border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                className="px-2 py-1 text-xs font-bold rounded-full border-2 border-gray-900 dark:border-gray-200 text-gray-900 dark:text-gray-100 hover:bg-amber-300 hover:text-gray-900 transition-colors"
               >
                 {t(`chat.tag.${entry.id}` as const)}
               </button>
@@ -180,7 +180,7 @@ export default function ChatWidget({ lang = "ja" }: ChatWidgetProps) {
 
           <form
             onSubmit={handleSubmit}
-            className="flex items-center gap-2 px-3 py-3 border-t border-gray-100 dark:border-gray-800"
+            className="flex items-center gap-2 px-3 py-3 border-t-2 border-gray-900 dark:border-gray-200"
           >
             <input
               ref={inputRef}
@@ -189,12 +189,12 @@ export default function ChatWidget({ lang = "ja" }: ChatWidgetProps) {
               onChange={(e) => setInputValue(e.target.value)}
               placeholder={t("chat.inputPlaceholder")}
               aria-label={t("chat.inputAria")}
-              className="flex-1 min-w-0 px-3 py-1.5 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 focus:outline-none focus:border-blue-500"
+              className="ink-input flex-1 min-w-0 px-3 py-1.5 text-sm"
             />
             <button
               type="submit"
               aria-label={t("chat.send")}
-              className="p-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+              className="ink-btn ink-btn-active !p-2"
             >
               <Send className="w-4 h-4" />
             </button>
@@ -207,7 +207,7 @@ export default function ChatWidget({ lang = "ja" }: ChatWidgetProps) {
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label={isOpen ? t("chat.closeLabel") : t("chat.widgetLabel")}
         aria-expanded={isOpen}
-        className="w-16 h-16 rounded-full bg-sky-500 text-white shadow-lg hover:bg-sky-600 flex items-center justify-center transition-colors"
+        className="w-16 h-16 rounded-full border-2 border-gray-900 dark:border-gray-200 bg-amber-300 text-gray-900 shadow-[4px_4px_0_0_#111827] dark:shadow-[4px_4px_0_0_#e5e7eb] flex items-center justify-center transition-transform hover:-translate-y-1 motion-reduce:transition-none"
       >
         {isOpen ? (
           <X className="w-7 h-7" />

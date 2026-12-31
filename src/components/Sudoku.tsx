@@ -1,6 +1,12 @@
 import { useMemo, useState } from "react";
 import { useTranslations, type Lang } from "../i18n/ui";
 import {
+  formatElapsedSeconds,
+  getBestScore,
+  lowerIsBetter,
+  setBestScoreIfBetter,
+} from "../lib/highScore";
+import {
   cloneGrid,
   getConflicts,
   getPuzzle,
@@ -32,6 +38,12 @@ export default function Sudoku({ lang = "ja" }: SudokuProps) {
   const [difficulty, setDifficulty] = useState<SudokuDifficulty>("easy");
   const [board, setBoard] = useState<SudokuGrid>(() => boardFromPuzzle("easy"));
   const [selected, setSelected] = useState<[number, number] | null>(null);
+  const [startedAt, setStartedAt] = useState(() => Date.now());
+  const [bestMs, setBestMs] = useState<number | null>(() =>
+    getBestScore("sudoku", "easy"),
+  );
+  const [finishedMs, setFinishedMs] = useState<number | null>(null);
+  const [isNewBest, setIsNewBest] = useState(false);
 
   const fixedMask = useMemo(() => {
     const clues = getPuzzle(difficulty).clues;
@@ -45,22 +57,40 @@ export default function Sudoku({ lang = "ja" }: SudokuProps) {
     setDifficulty(id);
     setBoard(boardFromPuzzle(id));
     setSelected(null);
+    setStartedAt(Date.now());
+    setBestMs(getBestScore("sudoku", id));
+    setFinishedMs(null);
+    setIsNewBest(false);
   }
 
   function resetBoard() {
     setBoard(boardFromPuzzle(difficulty));
     setSelected(null);
+    setStartedAt(Date.now());
+    setFinishedMs(null);
+    setIsNewBest(false);
   }
 
   function placeNumber(value: number) {
     if (!selected) return;
     const [row, col] = selected;
     if (fixedMask[row][col]) return;
-    setBoard((prev) => {
-      const next = cloneGrid(prev);
-      next[row][col] = value;
-      return next;
-    });
+    const next = cloneGrid(board);
+    next[row][col] = value;
+    setBoard(next);
+
+    if (finishedMs === null && isSolved(next)) {
+      const elapsed = Date.now() - startedAt;
+      const result = setBestScoreIfBetter(
+        "sudoku",
+        difficulty,
+        elapsed,
+        lowerIsBetter,
+      );
+      setFinishedMs(elapsed);
+      setBestMs(result.best);
+      setIsNewBest(result.isNewBest);
+    }
   }
 
   return (
@@ -77,29 +107,31 @@ export default function Sudoku({ lang = "ja" }: SudokuProps) {
               type="button"
               onClick={() => selectPuzzle(puzzle.id)}
               aria-pressed={difficulty === puzzle.id}
-              className={`px-3 py-1.5 text-sm font-semibold rounded-lg border transition-colors ${
-                difficulty === puzzle.id
-                  ? "bg-blue-600 border-blue-600 text-white"
-                  : "border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400"
-              }`}
+              className={`ink-btn ${difficulty === puzzle.id ? "ink-btn-active" : ""}`}
             >
               {t(DIFFICULTY_KEYS[puzzle.id])}
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={resetBoard}
-          className="px-3 py-1.5 text-sm font-semibold rounded-lg border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-        >
-          {t("game.reset")}
-        </button>
+        <div className="flex items-center gap-3">
+          {bestMs !== null && (
+            <span className="text-xs font-bold text-gray-700 dark:text-gray-300">
+              {t("game.bestTime").replace(
+                "{time}",
+                formatElapsedSeconds(bestMs),
+              )}
+            </span>
+          )}
+          <button type="button" onClick={resetBoard} className="ink-btn">
+            {t("game.reset")}
+          </button>
+        </div>
       </div>
 
       <div
         role="group"
         aria-label={t("game.heading")}
-        className="grid grid-cols-9 gap-0 w-fit mx-auto border-2 border-gray-800 dark:border-gray-200 rounded-md overflow-hidden"
+        className="grid grid-cols-9 gap-0 w-fit mx-auto border-2 border-gray-900 dark:border-gray-200 rounded-md overflow-hidden shadow-[6px_6px_0_0_#111827] dark:shadow-[6px_6px_0_0_#fcd34d]"
       >
         {board.map((row, r) =>
           row.map((value, c) => {
@@ -132,9 +164,9 @@ export default function Sudoku({ lang = "ja" }: SudokuProps) {
                     : "",
                   isFixed
                     ? "bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white font-bold cursor-default"
-                    : "bg-white dark:bg-gray-900 text-blue-600 dark:text-blue-400 cursor-pointer",
+                    : "bg-white dark:bg-gray-900 text-blue-700 dark:text-amber-300 cursor-pointer",
                   isSelected
-                    ? "outline outline-2 outline-blue-500 -outline-offset-2 z-10 relative"
+                    ? "!bg-amber-200 dark:!bg-amber-900/60 outline outline-2 outline-gray-900 dark:outline-amber-300 -outline-offset-2 z-10 relative"
                     : "",
                   hasConflict
                     ? "!text-red-600 dark:!text-red-400 !bg-red-50 dark:!bg-red-950/40"
@@ -162,7 +194,7 @@ export default function Sudoku({ lang = "ja" }: SudokuProps) {
             onClick={() => placeNumber(n)}
             disabled={!selected || fixedMask[selected[0]][selected[1]]}
             aria-label={t("game.numberCardAria").replace("{n}", String(n))}
-            className="w-10 h-12 sm:w-11 sm:h-14 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-lg font-bold text-gray-800 dark:text-gray-100 shadow-sm hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="ink-surface !rounded-lg w-10 h-12 sm:w-11 sm:h-14 text-lg font-black text-gray-900 dark:text-gray-100 enabled:hover:!bg-amber-300 enabled:hover:text-gray-900 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
             {n}
           </button>
@@ -172,7 +204,7 @@ export default function Sudoku({ lang = "ja" }: SudokuProps) {
           onClick={() => placeNumber(0)}
           disabled={!selected || fixedMask[selected[0]][selected[1]]}
           aria-label={t("game.eraseAria")}
-          className="w-14 h-12 sm:h-14 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-xs font-semibold text-gray-500 dark:text-gray-400 shadow-sm hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="ink-surface !rounded-lg w-14 h-12 sm:h-14 text-xs font-bold text-gray-900 dark:text-gray-100 enabled:hover:!bg-amber-300 enabled:hover:text-gray-900 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
           {t("game.erase")}
         </button>
@@ -181,10 +213,15 @@ export default function Sudoku({ lang = "ja" }: SudokuProps) {
       <p
         role="status"
         aria-live="polite"
-        className="mt-6 text-center text-lg font-bold text-emerald-600 dark:text-emerald-400 h-7"
+        className="mt-6 text-center text-lg font-bold text-emerald-700 dark:text-emerald-400 h-7"
       >
         {solved ? t("game.solved") : ""}
       </p>
+      {solved && isNewBest && (
+        <p className="mt-1 text-center text-base font-bold text-amber-700 dark:text-amber-400">
+          {t("game.newBest")}
+        </p>
+      )}
     </div>
   );
 }

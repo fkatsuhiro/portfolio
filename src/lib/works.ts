@@ -6,14 +6,16 @@ export interface GitHubItem {
   isDraft?: boolean;
   repository: {
     name: string;
+    nameWithOwner: string;
   };
 }
 
 export type PrStatusKey = "draft" | "open" | "merged" | "closed";
 
 export function filterByRepo(items: GitHubItem[], repo: string): GitHubItem[] {
-  return items.filter((item) =>
-    item.repository.name.toLowerCase().includes(repo.toLowerCase()),
+  return items.filter(
+    (item) =>
+      item.repository.nameWithOwner.toLowerCase() === repo.toLowerCase(),
   );
 }
 

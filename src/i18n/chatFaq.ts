@@ -6,7 +6,7 @@ export interface ChatFaqLink {
 }
 
 export interface ChatFaqEntry {
-  id: "about" | "skills" | "works" | "talks" | "hobbies" | "contact";
+  id: "about" | "skills" | "works" | "talks" | "blogs" | "hobbies" | "contact";
   keywords: string[];
   answer: string;
   link?: ChatFaqLink;
@@ -18,7 +18,7 @@ export const chatFaqByLang: Record<Lang, ChatFaqEntry[]> = {
       id: "about",
       keywords: ["自己紹介", "プロフィール", "誰", "経歴", "about"],
       answer:
-        "Webフロントエンドに興味があるエンジニアです。株式会社ファーストリテイリングでフロントエンドエンジニアとして働いています。",
+        "Webフロントエンドに興味があるエンジニアです。フロントエンドエンジニアとして働いています。",
     },
     {
       id: "skills",
@@ -37,7 +37,7 @@ export const chatFaqByLang: Record<Lang, ChatFaqEntry[]> = {
         "work",
       ],
       answer:
-        "Astro, Qwik, Yamada UI, Dioxus, Valibotなどへコントリビュートしています。詳しくはWorksページをどうぞ。",
+        "Yamada UIとWXTのメンテナーで、Astro, Qwik, Dioxus, Valibotなどへコントリビュートしています。詳しくはWorksページをどうぞ。",
       link: { path: "/works" },
     },
     {
@@ -46,6 +46,13 @@ export const chatFaqByLang: Record<Lang, ChatFaqEntry[]> = {
       answer:
         "TSKaigiやReact Tokyo Fesなどのカンファレンスで登壇しています。詳しくはTalksページをどうぞ。",
       link: { path: "/talks" },
+    },
+    {
+      id: "blogs",
+      keywords: ["ブログ", "記事", "zenn", "執筆", "blog"],
+      answer:
+        "Zennでフロントエンド開発に関する記事を書いています。詳しくはBlogsページをどうぞ。",
+      link: { path: "/blogs" },
     },
     {
       id: "hobbies",
@@ -64,7 +71,7 @@ export const chatFaqByLang: Record<Lang, ChatFaqEntry[]> = {
       id: "about",
       keywords: ["about", "who are you", "profile", "background", "bio"],
       answer:
-        "I'm an engineer interested in web frontend development, working as a frontend engineer at Fast Retailing.",
+        "I'm an engineer interested in web frontend development, working as a frontend engineer.",
     },
     {
       id: "skills",
@@ -76,7 +83,7 @@ export const chatFaqByLang: Record<Lang, ChatFaqEntry[]> = {
       id: "works",
       keywords: ["works", "project", "oss", "contribution", "contribute"],
       answer:
-        "I contribute to Astro, Qwik, Yamada UI, Dioxus, and Valibot. Check out the Works page for more.",
+        "I maintain Yamada UI and WXT, and contribute to Astro, Qwik, Dioxus, and Valibot. Check out the Works page for more.",
       link: { path: "/works" },
     },
     {
@@ -85,6 +92,13 @@ export const chatFaqByLang: Record<Lang, ChatFaqEntry[]> = {
       answer:
         "I've spoken at conferences like TSKaigi and React Tokyo Fes. See the Talks page for details.",
       link: { path: "/talks" },
+    },
+    {
+      id: "blogs",
+      keywords: ["blog", "blogs", "article", "writing", "zenn"],
+      answer:
+        "I write about frontend development on Zenn. Check out the Blogs page for a selection of my articles.",
+      link: { path: "/blogs" },
     },
     {
       id: "hobbies",
@@ -103,7 +117,7 @@ export const chatFaqByLang: Record<Lang, ChatFaqEntry[]> = {
       id: "about",
       keywords: ["소개", "프로필", "당신은 누구", "경력", "about"],
       answer:
-        "웹 프론트엔드에 관심이 있는 엔지니어입니다. 패스트 리테일링에서 프론트엔드 엔지니어로 일하고 있습니다.",
+        "웹 프론트엔드에 관심이 있는 엔지니어입니다. 프론트엔드 엔지니어로 일하고 있습니다.",
     },
     {
       id: "skills",
@@ -115,7 +129,7 @@ export const chatFaqByLang: Record<Lang, ChatFaqEntry[]> = {
       id: "works",
       keywords: ["작품", "프로젝트", "oss", "기여"],
       answer:
-        "Astro, Qwik, Yamada UI, Dioxus, Valibot 등에 기여하고 있습니다. 자세한 내용은 작품 페이지를 확인해주세요.",
+        "Yamada UI와 WXT의 메인테이너이며, Astro, Qwik, Dioxus, Valibot 등에 기여하고 있습니다. 자세한 내용은 작품 페이지를 확인해주세요.",
       link: { path: "/works" },
     },
     {
@@ -124,6 +138,13 @@ export const chatFaqByLang: Record<Lang, ChatFaqEntry[]> = {
       answer:
         "TSKaigi, React Tokyo Fes 등의 컨퍼런스에서 강연했습니다. 자세한 내용은 강연 페이지를 확인해주세요.",
       link: { path: "/talks" },
+    },
+    {
+      id: "blogs",
+      keywords: ["블로그", "글", "아티클", "zenn"],
+      answer:
+        "Zenn에 프론트엔드 개발 관련 글을 쓰고 있습니다. 자세한 내용은 블로그 페이지를 확인해주세요.",
+      link: { path: "/blogs" },
     },
     {
       id: "hobbies",

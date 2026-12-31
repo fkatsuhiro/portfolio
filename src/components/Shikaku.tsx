@@ -1,6 +1,12 @@
 import { useMemo, useState } from "react";
 import { useTranslations, type Lang } from "../i18n/ui";
 import {
+  formatElapsedSeconds,
+  getBestScore,
+  lowerIsBetter,
+  setBestScoreIfBetter,
+} from "../lib/highScore";
+import {
   SHIKAKU_PUZZLES,
   getPuzzle,
   getRectStatuses,
@@ -42,6 +48,11 @@ export default function Shikaku({ lang = "ja" }: ShikakuProps) {
   const [difficulty, setDifficulty] = useState<ShikakuDifficulty>("easy");
   const [rects, setRects] = useState<ShikakuRect[]>([]);
   const [anchor, setAnchor] = useState<[number, number] | null>(null);
+  const [startedAt, setStartedAt] = useState(() => Date.now());
+  const [bestMs, setBestMs] = useState<number | null>(() =>
+    getBestScore("shikaku", "easy"),
+  );
+  const [isNewBest, setIsNewBest] = useState(false);
 
   const puzzle = useMemo(() => getPuzzle(difficulty), [difficulty]);
   const statuses = useMemo(
@@ -74,11 +85,16 @@ export default function Shikaku({ lang = "ja" }: ShikakuProps) {
     setDifficulty(id);
     setRects([]);
     setAnchor(null);
+    setStartedAt(Date.now());
+    setBestMs(getBestScore("shikaku", id));
+    setIsNewBest(false);
   }
 
   function resetBoard() {
     setRects([]);
     setAnchor(null);
+    setStartedAt(Date.now());
+    setIsNewBest(false);
   }
 
   function handleCellClick(row: number, col: number) {
@@ -100,8 +116,21 @@ export default function Shikaku({ lang = "ja" }: ShikakuProps) {
       return;
     }
     const rect = makeRect(anchor, [row, col]);
-    setRects((prev) => [...prev, rect]);
+    const nextRects = [...rects, rect];
+    setRects(nextRects);
     setAnchor(null);
+
+    if (isSolved(puzzle, nextRects)) {
+      const elapsed = Date.now() - startedAt;
+      const result = setBestScoreIfBetter(
+        "shikaku",
+        difficulty,
+        elapsed,
+        lowerIsBetter,
+      );
+      setBestMs(result.best);
+      setIsNewBest(result.isNewBest);
+    }
   }
 
   return (
@@ -118,23 +147,25 @@ export default function Shikaku({ lang = "ja" }: ShikakuProps) {
               type="button"
               onClick={() => selectPuzzle(p.id)}
               aria-pressed={difficulty === p.id}
-              className={`px-3 py-1.5 text-sm font-semibold rounded-lg border transition-colors ${
-                difficulty === p.id
-                  ? "bg-blue-600 border-blue-600 text-white"
-                  : "border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400"
-              }`}
+              className={`ink-btn ${difficulty === p.id ? "ink-btn-active" : ""}`}
             >
               {t(DIFFICULTY_KEYS[p.id])}
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={resetBoard}
-          className="px-3 py-1.5 text-sm font-semibold rounded-lg border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-        >
-          {t("game.reset")}
-        </button>
+        <div className="flex items-center gap-3">
+          {bestMs !== null && (
+            <span className="text-xs font-bold text-gray-700 dark:text-gray-300">
+              {t("game.bestTime").replace(
+                "{time}",
+                formatElapsedSeconds(bestMs),
+              )}
+            </span>
+          )}
+          <button type="button" onClick={resetBoard} className="ink-btn">
+            {t("game.reset")}
+          </button>
+        </div>
       </div>
 
       {/* Kept right under the controls (not just below the grid) so a win
@@ -143,19 +174,24 @@ export default function Shikaku({ lang = "ja" }: ShikakuProps) {
         role="status"
         aria-live="polite"
         className={`mb-4 text-center text-lg font-bold h-7 transition-colors ${
-          solved ? "text-emerald-600 dark:text-emerald-400" : "text-transparent"
+          solved ? "text-emerald-700 dark:text-emerald-400" : "text-transparent"
         }`}
       >
         {solved ? t("game.solved") : ""}
       </p>
+      {solved && isNewBest && (
+        <p className="mb-4 text-center text-base font-bold text-amber-700 dark:text-amber-400">
+          {t("game.newBest")}
+        </p>
+      )}
 
       <div
         role="group"
         aria-label={t("game.shikaku.heading")}
-        className={`mx-auto w-fit border-2 rounded-md overflow-hidden transition-colors ${
+        className={`mx-auto w-fit border-2 rounded-md overflow-hidden shadow-[6px_6px_0_0_#111827] dark:shadow-[6px_6px_0_0_#fcd34d] transition-colors ${
           solved
             ? "border-emerald-500 dark:border-emerald-400"
-            : "border-gray-800 dark:border-gray-200"
+            : "border-gray-900 dark:border-gray-200"
         }`}
         style={{
           display: "grid",
@@ -191,14 +227,14 @@ export default function Shikaku({ lang = "ja" }: ShikakuProps) {
                   solved ? "cursor-default" : "cursor-pointer",
                   clueValue !== null
                     ? "font-bold text-gray-900 dark:text-white"
-                    : "text-gray-400 dark:text-gray-600",
+                    : "text-gray-500 dark:text-gray-500",
                   solved
                     ? "!bg-emerald-100 dark:!bg-emerald-900/40 !border-emerald-400 dark:!border-emerald-500 border-2"
                     : rectIndex !== -1
                       ? RECT_STYLES[rectIndex % RECT_STYLES.length]
                       : "bg-white dark:bg-gray-900",
                   isAnchor
-                    ? "outline outline-2 outline-blue-500 -outline-offset-2 z-10 relative"
+                    ? "!bg-amber-200 dark:!bg-amber-900/60 outline outline-2 outline-gray-900 dark:outline-amber-300 -outline-offset-2 z-10 relative"
                     : "",
                   !solved && isInvalidRect
                     ? "!bg-red-50 dark:!bg-red-950/40 !border-red-500 dark:!border-red-400 !text-red-600 dark:!text-red-400"

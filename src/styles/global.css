@@ -1,3 +1,37 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* "Sketchbook" design language: ink outlines, offset shadows, highlighter. */
+@layer components {
+  .ink-surface {
+    @apply rounded-2xl border-2 border-gray-900 bg-white dark:border-gray-200 dark:bg-gray-900;
+  }
+  .ink-card {
+    @apply ink-surface shadow-[6px_6px_0_0_#111827] dark:shadow-[6px_6px_0_0_#fcd34d];
+  }
+  .ink-lift {
+    @apply transition-transform hover:-translate-y-1 motion-reduce:transition-none;
+  }
+  .ink-eyebrow {
+    @apply inline-block -rotate-1 rounded-md bg-amber-300 px-3 py-1 text-sm font-bold text-gray-900;
+  }
+  .ink-title {
+    @apply text-4xl font-black tracking-tight text-gray-900 dark:text-white sm:text-5xl;
+  }
+  .ink-heading {
+    @apply mb-6 text-2xl font-black tracking-tight text-gray-900 dark:text-white md:text-3xl;
+  }
+  .ink-lead {
+    @apply font-medium text-gray-600 dark:text-gray-400;
+  }
+  .ink-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-gray-900 px-4 py-1.5 text-sm font-bold text-gray-900 transition-colors hover:bg-gray-900 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-200 dark:text-white dark:hover:bg-white dark:hover:text-gray-900;
+  }
+  .ink-btn-active {
+    @apply bg-amber-300 text-gray-900 hover:bg-amber-300 hover:text-gray-900 dark:border-amber-300 dark:text-gray-900 dark:hover:bg-amber-300;
+  }
+  .ink-input {
+    @apply rounded-xl border-2 border-gray-900 bg-white text-gray-900 focus:outline-none focus:ring-4 focus:ring-amber-300 disabled:opacity-60 dark:border-gray-200 dark:bg-gray-950 dark:text-gray-100;
+  }
+}

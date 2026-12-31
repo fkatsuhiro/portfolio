@@ -1,0 +1,90 @@
+---
+import { Image } from "astro:assets";
+import ThemeToggle from "./ThemeToggle";
+import HomeImage from "../assets/homeImg.png";
+import PageLinkBlock from "./PageLinkBlock";
+import { useTranslations, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  // Path prefix for this locale's pages, without a trailing slash.
+  prefix: string;
+}
+
+const { lang, prefix } = Astro.props;
+const t = useTranslations(lang);
+
+const menuLinks = (["about", "works", "talks", "blogs", "game"] as const).map(
+  (page) => ({
+    title: t(`home.menu.${page}.title`),
+    href: `${prefix}/${page}`,
+    desc1: t(`home.menu.${page}.desc1`),
+    desc2: t(`home.menu.${page}.desc2`),
+  }),
+);
+---
+
+<main>
+  <section
+    data-hero
+    class="relative flex min-h-screen w-full items-center overflow-hidden px-5 py-20 md:px-10"
+  >
+    <div class="absolute top-4 right-4 z-20">
+      <ThemeToggle client:load />
+    </div>
+
+    <div class="mx-auto grid w-full max-w-5xl items-center gap-10 md:grid-cols-2">
+      <div class="order-2 text-center md:order-1 md:text-left">
+        <p class="ink-eyebrow mb-4">{t("home.role")}</p>
+        <h1
+          class="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.05] text-gray-900 dark:text-white"
+        >
+          Furuichi Katsuhiro
+        </h1>
+      </div>
+
+      <div class="order-1 justify-self-center md:order-2">
+        <div
+          class="ink-card rotate-3 !bg-white p-4 transition-transform hover:-rotate-2 motion-reduce:transition-none"
+        >
+          <Image
+            src={HomeImage}
+            alt="Portrait of Furuichi Katsuhiro"
+            loading="eager"
+            fetchpriority="high"
+            class="h-56 w-56 object-contain sm:h-72 sm:w-72 lg:h-96 lg:w-96"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="pointer-events-none absolute bottom-6 left-0 z-10 flex w-full flex-col items-center gap-1"
+    >
+      <span
+        class="text-xs font-bold uppercase tracking-widest text-gray-600 dark:text-gray-400"
+        >{t("home.scrollDown")}</span
+      >
+      <span class="block h-8 w-0.5 animate-pulse bg-gray-900 dark:bg-gray-200"
+      ></span>
+    </div>
+  </section>
+
+  <section class="mx-auto flex min-h-screen max-w-5xl items-center px-5 py-24 md:px-10">
+    <div class="grid w-full gap-8 md:grid-cols-6">
+      {
+        menuLinks.map((link, i) => (
+          <div class={i < 2 ? "md:col-span-3" : "md:col-span-2"}>
+            <PageLinkBlock
+              href={link.href}
+              title={link.title}
+              desc1={link.desc1}
+              desc2={link.desc2}
+              client:visible
+            />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</main>

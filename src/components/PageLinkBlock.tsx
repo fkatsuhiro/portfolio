@@ -14,23 +14,21 @@ export default function PageLinkBlock({
   desc2,
 }: PageLinkBlockProps) {
   return (
-    <a
-      href={href}
-      className="group block p-8 rounded-2xl bg-white dark:bg-gray-900 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-gray-100 dark:border-gray-800"
-    >
-      <div className="flex items-start justify-between">
-        <h2 className="text-2xl font-bold mb-2 text-gray-900 dark:text-white">
+    <a href={href} className="group ink-card ink-lift block h-full p-7">
+      <div className="mb-3 flex items-start justify-between gap-3">
+        <h2 className="text-2xl font-black text-gray-900 dark:text-white">
           {title}
         </h2>
         <ArrowRight
-          size={20}
-          className="text-gray-300 dark:text-gray-600 group-hover:text-blue-500 group-hover:translate-x-1 transition-all duration-300 mt-1 flex-shrink-0"
+          size={22}
+          aria-hidden="true"
+          className="mt-1 flex-shrink-0 text-gray-900 transition-transform group-hover:translate-x-1 dark:text-white"
         />
       </div>
-      <p className="text-sm font-medium text-blue-600 dark:text-blue-400 mb-1">
+      <p className="mb-2 inline-block rounded-md bg-amber-300 px-2 py-0.5 text-sm font-bold text-gray-900">
         {desc1}
       </p>
-      <p className="text-gray-500 dark:text-gray-400 text-sm">{desc2}</p>
+      <p className="text-sm text-gray-600 dark:text-gray-400">{desc2}</p>
     </a>
   );
 }

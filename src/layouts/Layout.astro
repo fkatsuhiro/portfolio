@@ -12,7 +12,7 @@ interface Props {
 
 const {
   title,
-  description = "Furuichi Katsuhiro — Frontend Developer. OSS contributor to Astro, Qwik, Yamada UI and more.",
+  description = "Furuichi Katsuhiro — Frontend Developer. Maintainer of Yamada UI and WXT, OSS contributor to Astro, Qwik and more.",
   ogImage,
 } = Astro.props;
 
@@ -48,7 +48,6 @@ const jsonLd = {
   name: "Furuichi Katsuhiro",
   url: siteUrl,
   jobTitle: "Frontend Developer",
-  worksFor: { "@type": "Organization", name: "Fast Retailing" },
   alumniOf: [
     { "@type": "CollegeOrUniversity", name: "千葉大学" },
     { "@type": "CollegeOrUniversity", name: "東京大学大学院" },
@@ -79,6 +78,12 @@ const jsonLd = {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Furuichi Katsuhiro | Blogs"
+      href={`${base}/feed.xml`}
+    />
     <link
       rel="alternate"
       hreflang="ja"
