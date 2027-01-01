@@ -24,9 +24,7 @@ test.describe("Works Page", () => {
     await expect(page.getByRole("button", { name: "Product" })).toBeVisible();
   });
 
-  test("should list OSS Contribute Search in the Product tab", async ({
-    page,
-  }) => {
+  test("should list the products in the Product tab", async ({ page }) => {
     const productTab = page.getByRole("button", { name: "Product" });
     const heading = page.getByRole("heading", {
       name: "OSS Contribute Search",
@@ -37,10 +35,18 @@ test.describe("Works Page", () => {
       await expect(heading).toBeVisible({ timeout: 1000 });
     }).toPass();
     await expect(
-      page.getByRole("link", { name: "View Project →" }),
-    ).toHaveAttribute(
+      page.getByRole("heading", { name: "日本の天気ダッシュボード" }),
+    ).toBeVisible();
+
+    const links = page.getByRole("link", { name: "View Project →" });
+    await expect(links).toHaveCount(2);
+    await expect(links.nth(0)).toHaveAttribute(
       "href",
       "https://oss-contribution-search.oss-lab.workers.dev/",
+    );
+    await expect(links.nth(1)).toHaveAttribute(
+      "href",
+      "https://weather-statistics.pages.dev/",
     );
   });
 
