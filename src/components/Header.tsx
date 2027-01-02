@@ -99,6 +99,7 @@ export default function Header({
     { name: t("nav.talks"), path: "talks" },
     { name: t("nav.blogs"), path: "blogs" },
     { name: t("nav.game"), path: "game" },
+    { name: t("nav.tools"), path: "tools" },
   ];
 
   const isCurrent = (path: string) =>
