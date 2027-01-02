@@ -36,6 +36,15 @@ test.describe("About Page", () => {
     ]);
   });
 
+  test("should list the tech stack", async ({ page }) => {
+    const stack = page.getByRole("region", { name: "Tech Stack" });
+    await expect(stack.getByRole("listitem")).toHaveText([
+      "React",
+      "Astro",
+      "WXT",
+    ]);
+  });
+
   test("should render all education history items in the timeline", async ({
     page,
   }) => {
