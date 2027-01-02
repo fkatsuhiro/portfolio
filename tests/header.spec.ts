@@ -94,7 +94,7 @@ test.describe("Header — mobile nav", () => {
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
 
     const mobileNav = page.locator("#mobile-nav");
-    for (const name of ["About", "Works", "Talks", "Blogs", "Game"]) {
+    for (const name of ["About", "Works", "Talks", "Blogs", "Game", "Tools"]) {
       await expect(mobileNav.getByRole("link", { name })).toBeVisible();
     }
 
