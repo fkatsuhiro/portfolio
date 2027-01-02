@@ -7,7 +7,7 @@
  * exceeded, etc.) or simply not exist (SSR).
  */
 
-export type HighScoreGameId = "sudoku" | "shikaku" | "typing";
+export type HighScoreGameId = "sudoku" | "shikaku" | "typing" | "2048";
 export type HighScoreDifficulty = "easy" | "medium" | "hard";
 
 /** Returns true when `candidate` is a better score than `current`. */

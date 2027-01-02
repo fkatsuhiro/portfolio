@@ -3,12 +3,15 @@ import { useTranslations, type Lang, type UIKey } from "../i18n/ui";
 import Sudoku from "./Sudoku";
 import Shikaku from "./Shikaku";
 import TypingGame from "./TypingGame";
+import ConnectFour from "./ConnectFour";
+import Zip from "./Zip";
+import Game2048 from "./Game2048";
 
 interface GameHubProps {
   lang?: Lang;
 }
 
-type GameId = "sudoku" | "shikaku" | "typing";
+type GameId = "sudoku" | "shikaku" | "typing" | "connect" | "zip" | "2048";
 
 interface GameOption {
   id: GameId;
@@ -35,6 +38,24 @@ const GAMES: GameOption[] = [
     headingKey: "game.typing.heading",
     subheadingKey: "game.typing.subheading",
     descKey: "game.hub.typingDesc",
+  },
+  {
+    id: "connect",
+    headingKey: "game.connect.heading",
+    subheadingKey: "game.connect.subheading",
+    descKey: "game.hub.connectDesc",
+  },
+  {
+    id: "zip",
+    headingKey: "game.zip.heading",
+    subheadingKey: "game.zip.subheading",
+    descKey: "game.hub.zipDesc",
+  },
+  {
+    id: "2048",
+    headingKey: "game.2048.heading",
+    subheadingKey: "game.2048.subheading",
+    descKey: "game.hub.2048Desc",
   },
 ];
 
@@ -96,6 +117,9 @@ export default function GameHub({ lang = "ja" }: GameHubProps) {
       {active === "sudoku" && <Sudoku lang={lang} />}
       {active === "shikaku" && <Shikaku lang={lang} />}
       {active === "typing" && <TypingGame lang={lang} />}
+      {active === "connect" && <ConnectFour lang={lang} />}
+      {active === "zip" && <Zip lang={lang} />}
+      {active === "2048" && <Game2048 lang={lang} />}
     </div>
   );
 }
