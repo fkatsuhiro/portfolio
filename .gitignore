@@ -4,6 +4,10 @@ dist/
 # generated types
 .astro/
 
+# browser extension (WXT)
+.output/
+.wxt/
+
 # dependencies
 node_modules/
 
