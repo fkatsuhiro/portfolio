@@ -14,13 +14,7 @@ const CATEGORIES: {
     labelKey: "about.skills.frameworks",
     badgeClass:
       "bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800",
-    skills: ["React", "Astro"],
-  },
-  {
-    labelKey: "about.skills.languages",
-    badgeClass:
-      "bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800",
-    skills: ["TypeScript", "JavaScript"],
+    skills: ["React", "Astro", "WXT"],
   },
 ] as any; // Temporary cast to avoid type errors with labelKey if not perfect
 

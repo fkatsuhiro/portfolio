@@ -7,6 +7,8 @@ import wxtLogo from "../assets/wxt.png";
 import yamadaLogo from "../assets/yamada ui.png";
 import { Timeline } from "./TimeLine";
 import SkillBadges from "./SkillBadges";
+import TennisBall from "./TennisBall";
+import { BedDouble, Coffee } from "lucide-react";
 import ContributionGraph, { type ContributionCalendar } from "./ContributionGraph";
 import { useTranslations, type Lang, type UIKey } from "../i18n/ui";
 import { historyByLang } from "../i18n/history";
@@ -26,13 +28,6 @@ const projects: {
   logoBg: string;
 }[] = [
   {
-    name: "Yamada UI",
-    roleKey: "about.roles.maintainer",
-    url: "https://github.com/yamada-ui/yamada-ui",
-    logo: yamadaLogo,
-    logoBg: "bg-white",
-  },
-  {
     name: "WXT",
     roleKey: "about.roles.maintainer",
     url: "https://github.com/wxt-dev/wxt",
@@ -46,6 +41,13 @@ const projects: {
     logo: astroLogo,
     // The Astro mark is white, so it needs a dark tile.
     logoBg: "bg-gray-900",
+  },
+  {
+    name: "Yamada UI",
+    roleKey: "about.roles.maintainer",
+    url: "https://github.com/yamada-ui/yamada-ui",
+    logo: yamadaLogo,
+    logoBg: "bg-white",
   },
 ];
 
@@ -157,8 +159,16 @@ try {
     <div class:list={["ink-card", "p-6 md:p-8"]}>
       <SkillBadges lang={lang} heading={t("about.skills.heading")} />
     </div>
-    <div class:list={["ink-card", "flex flex-col justify-between gap-6 p-6 md:p-8 !bg-amber-300 text-gray-900"]}>
-      <p class="text-5xl" aria-hidden="true">☕ 🎾 😴</p>
+    <div class:list={["ink-card", "flex flex-col justify-between gap-6 p-6 md:p-8"]}>
+      <ul class="flex gap-4" aria-hidden="true">
+        {
+          [Coffee, TennisBall, BedDouble].map((Icon) => (
+            <li class="flex h-16 w-16 items-center justify-center rounded-full border-2 border-gray-900 dark:border-gray-200">
+              <Icon size={32} strokeWidth={1.75} />
+            </li>
+          ))
+        }
+      </ul>
       <p class="text-lg font-bold leading-relaxed">{t("about.hobbies")}</p>
     </div>
   </div>
