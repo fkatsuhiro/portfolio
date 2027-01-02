@@ -14,7 +14,7 @@ interface Props {
 const { lang, prefix } = Astro.props;
 const t = useTranslations(lang);
 
-const menuLinks = (["about", "works", "talks", "blogs", "game"] as const).map(
+const menuLinks = (["about", "works", "talks", "blogs", "game", "tools"] as const).map(
   (page) => ({
     title: t(`home.menu.${page}.title`),
     href: `${prefix}/${page}`,
@@ -73,8 +73,8 @@ const menuLinks = (["about", "works", "talks", "blogs", "game"] as const).map(
   <section class="mx-auto flex min-h-screen max-w-5xl items-center px-5 py-24 md:px-10">
     <div class="grid w-full gap-8 md:grid-cols-6">
       {
-        menuLinks.map((link, i) => (
-          <div class={i < 2 ? "md:col-span-3" : "md:col-span-2"}>
+        menuLinks.map((link) => (
+          <div class="md:col-span-2">
             <PageLinkBlock
               href={link.href}
               title={link.title}
