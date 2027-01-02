@@ -21,13 +21,19 @@ test.describe("About Page", () => {
   }) => {
     const oss = page.getByRole("region", { name: "Open Source" });
     for (const [name, role] of [
-      ["Yamada UI", "メンテナー"],
       ["WXT", "メンテナー"],
       ["Astro", "コントリビューター"],
+      ["Yamada UI", "メンテナー"],
     ]) {
       const card = oss.getByRole("link", { name: `${name} ${role}` });
       await expect(card).toBeVisible();
     }
+    // Ordered by how much effort goes into each.
+    await expect(oss.getByRole("heading", { level: 3 })).toHaveText([
+      "WXT",
+      "Astro",
+      "Yamada UI",
+    ]);
   });
 
   test("should render all education history items in the timeline", async ({
