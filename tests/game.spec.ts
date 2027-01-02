@@ -29,7 +29,7 @@ test.describe("Game hub", () => {
     await page.goto("/portfolio/game");
   });
 
-  test("shows 3 game options", async ({ page }) => {
+  test("shows 6 game options", async ({ page }) => {
     await expect(
       page.getByRole("heading", { name: "ゲームを選ぶ" }),
     ).toBeVisible();
@@ -38,6 +38,9 @@ test.describe("Game hub", () => {
     await expect(
       page.getByRole("button", { name: "タイピング" }),
     ).toBeVisible();
+    for (const name of ["4並べ", "Zip", "2048"]) {
+      await expect(page.getByRole("button", { name })).toBeVisible();
+    }
   });
 
   test("can select a game and navigate back to the selector", async ({
