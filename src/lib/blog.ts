@@ -11,7 +11,7 @@ export interface BlogPost {
   url: string;
 }
 
-export const ZENN_ARTICLE_URLS = [
+const ZENN_ARTICLE_URLS = [
   "https://zenn.dev/kattu/articles/469528b9bd5150",
   "https://zenn.dev/kattu/articles/37e76909dc555e",
   "https://zenn.dev/kattu/articles/29be5bfc452e53",

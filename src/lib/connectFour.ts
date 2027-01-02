@@ -1,5 +1,5 @@
 export const COLS = 7;
-export const ROWS = 6;
+const ROWS = 6;
 
 export type Player = 1 | 2;
 /** Row-major, row 0 at the top. 0 is an empty cell. */
