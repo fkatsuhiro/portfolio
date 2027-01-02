@@ -1,4 +1,4 @@
-export const SIZE = 4;
+const SIZE = 4;
 
 export type Direction = "up" | "down" | "left" | "right";
 /** Row-major tile values; 0 is an empty cell. */

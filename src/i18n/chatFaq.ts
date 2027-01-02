@@ -1,6 +1,6 @@
 import type { Lang } from "./types";
 
-export interface ChatFaqLink {
+interface ChatFaqLink {
   path: string;
   external?: boolean;
 }

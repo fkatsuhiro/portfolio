@@ -53,7 +53,6 @@ export const en: UIContent = {
   "about.skills.heading": "Tech Stack",
   "about.skills.frameworks": "Frameworks",
   "about.skills.languages": "Languages",
-  "about.skills.tools": "Tools",
   "about.contributions.heading": "GitHub Contributions",
   "about.contributions.totalLabel": "contributions in the last year",
   "about.contributions.noData": "Could not load contribution data.",

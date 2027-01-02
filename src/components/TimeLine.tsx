@@ -39,5 +39,3 @@ export const Timeline: React.FC<TimelineProps> = ({ items }) => {
     </div>
   );
 };
-
-export default Timeline;

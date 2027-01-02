@@ -17,7 +17,7 @@ export const ZIP_PUZZLES: readonly ZipPuzzle[] = [
   [6, 18, 12, 9, 14, 4],
 ];
 
-export function isAdjacent(a: number, b: number): boolean {
+function isAdjacent(a: number, b: number): boolean {
   const rows = Math.abs(Math.floor(a / ZIP_SIZE) - Math.floor(b / ZIP_SIZE));
   const cols = Math.abs((a % ZIP_SIZE) - (b % ZIP_SIZE));
   return rows + cols === 1;
