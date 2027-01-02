@@ -42,6 +42,8 @@ test.describe("About Page", () => {
       "React",
       "Astro",
       "WXT",
+      "TypeScript",
+      "JavaScript",
     ]);
   });
 
