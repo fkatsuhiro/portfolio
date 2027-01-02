@@ -160,6 +160,9 @@ export const ja = {
   "game.zip.heading": "Zip",
   "game.zip.subheading":
     "1から番号順に、すべてのマスを通ってなぞってください。",
+  "game.zip.course": "コース{n}",
+  "game.zip.courses": "コース一覧",
+  "game.zip.time": "タイム {time} 秒",
   "game.2048.heading": "2048",
   "game.2048.subheading":
     "矢印キー、スワイプ、下のボタンでタイルを動かします。",

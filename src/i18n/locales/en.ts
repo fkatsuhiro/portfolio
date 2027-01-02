@@ -161,6 +161,9 @@ export const en: UIContent = {
   "game.zip.heading": "Zip",
   "game.zip.subheading":
     "Start at 1 and visit every cell, passing the numbers in order.",
+  "game.zip.course": "Course {n}",
+  "game.zip.courses": "All courses",
+  "game.zip.time": "Time: {time}s",
   "game.2048.heading": "2048",
   "game.2048.subheading":
     "Move the tiles with arrow keys, swipes or the buttons below.",

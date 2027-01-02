@@ -7,8 +7,9 @@
  * exceeded, etc.) or simply not exist (SSR).
  */
 
-export type HighScoreGameId = "sudoku" | "shikaku" | "typing" | "2048";
-export type HighScoreDifficulty = "easy" | "medium" | "hard";
+export type HighScoreGameId = "sudoku" | "shikaku" | "typing" | "2048" | "zip";
+/** `p1`, `p2`… keys games that keep one record per puzzle. */
+export type HighScoreDifficulty = "easy" | "medium" | "hard" | `p${number}`;
 
 /** Returns true when `candidate` is a better score than `current`. */
 export type HighScoreComparator = (

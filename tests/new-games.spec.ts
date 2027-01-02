@@ -39,9 +39,12 @@ test("zip: dragging the route in order solves the first puzzle", async ({
   // Dragging needs the whole board on screen.
   await page.setViewportSize({ width: 1280, height: 1200 });
   await openGame(page, "Zip");
-  await expect(
-    page.getByRole("group", { name: "パズルを選択" }).getByRole("button"),
-  ).toHaveCount(10);
+  const courses = page
+    .getByRole("group", { name: "パズルを選択" })
+    .getByRole("button");
+  await expect(courses).toHaveCount(10);
+  await expectNoViolations(page);
+  await page.getByRole("button", { name: "コース1", exact: true }).click();
 
   // The one solution of puzzle 1 (cell = row * 5 + col).
   const route = [
@@ -60,8 +63,16 @@ test("zip: dragging the route in order solves the first puzzle", async ({
   }
   await page.mouse.up();
 
-  await expect(page.getByRole("status")).toHaveText("クリア！🎉");
+  await expect(page.getByRole("status")).toContainText(
+    /クリア！🎉 タイム \d+\.\d 秒/,
+  );
   await expectNoViolations(page);
+
+  // The record is shown on the course tile.
+  await page.getByRole("button", { name: "コース一覧" }).click();
+  await expect(
+    page.getByRole("button", { name: "コース1", exact: true }),
+  ).toContainText(/自己ベスト \d+\.\d 秒/);
 });
 
 test("2048: arrow keys move tiles and add new ones", async ({ page }) => {
