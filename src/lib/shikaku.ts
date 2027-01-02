@@ -112,7 +112,7 @@ export function rectContainsCell(
   return row >= rect.r1 && row <= rect.r2 && col >= rect.c1 && col <= rect.c2;
 }
 
-export function isRectInBounds(
+function isRectInBounds(
   puzzle: Pick<ShikakuPuzzle, "rows" | "cols">,
   rect: ShikakuRect,
 ): boolean {

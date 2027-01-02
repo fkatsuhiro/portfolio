@@ -2,7 +2,7 @@ import type { ContributionCalendar } from "../components/ContributionGraph";
 import type { GitHubItem } from "./works";
 
 // GitHub App installation tokens have no `viewer`, so the user is named explicitly.
-export const GITHUB_LOGIN = "fkatsuhiro";
+const GITHUB_LOGIN = "fkatsuhiro";
 
 export const OSS_REPOS = [
   { name: "Astro", repo: "withastro/astro" },

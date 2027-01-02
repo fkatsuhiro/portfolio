@@ -53,7 +53,6 @@ export const ko: UIContent = {
   "about.skills.heading": "기술 스택",
   "about.skills.frameworks": "프레임워크",
   "about.skills.languages": "언어",
-  "about.skills.tools": "도구",
   "about.contributions.heading": "GitHub 기여",
   "about.contributions.totalLabel": "지난 1년간의 기여",
   "about.contributions.noData": "기여 데이터를 불러올 수 없습니다.",

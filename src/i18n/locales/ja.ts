@@ -51,7 +51,6 @@ export const ja = {
   "about.skills.heading": "Tech Stack",
   "about.skills.frameworks": "フレームワーク",
   "about.skills.languages": "言語",
-  "about.skills.tools": "ツール",
   "about.contributions.heading": "GitHub Contributions",
   "about.contributions.totalLabel": "過去1年間の貢献",
   "about.contributions.noData":

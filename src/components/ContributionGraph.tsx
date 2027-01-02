@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
 
-export interface ContributionDay {
+interface ContributionDay {
   contributionCount: number;
   date: string;
 }
 
-export interface ContributionWeek {
+interface ContributionWeek {
   contributionDays: ContributionDay[];
 }
 
