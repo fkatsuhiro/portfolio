@@ -1,3 +1,5 @@
 test-results/
 dist/
 node_modules/
+extension/.output/
+extension/.wxt/
